@@ -85,15 +85,18 @@ position = Vector2(16, 6)
 
 [node name="TreeFrog" parent="." unique_id=455071652 instance=ExtResource("2_a5apg")]
 position = Vector2(-312, 196)
-TongueLengthLimit = 25
+TongueLengthLimit = 120
 
 [node name="WaterFrog" parent="." unique_id=2002225906 instance=ExtResource("2_a5apg")]
 position = Vector2(312, 196)
 Type = 1
-TongueLengthLimit = 25
+TongueLengthLimit = 120
 
 [node name="Posion" parent="." unique_id=802626208 instance=ExtResource("3_gcdjp")]
 position = Vector2(-192, 196)
+
+[node name="Polygon2D" parent="Posion" index="1" unique_id=1742014653]
+color = Color(0.39607844, 0.6, 0.30588236, 0.6666667)
 
 [node name="Water" parent="." unique_id=44827135 instance=ExtResource("3_gcdjp")]
 position = Vector2(336, 64)

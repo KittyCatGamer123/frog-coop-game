@@ -15,7 +15,10 @@ func _ready() -> void:
 	add_position_to_path()
 
 func tongue_movement() -> void:
-	if len(tongue_path) >= tongue_limit:
+	var tongue_len: float = calculate_tongue_length()
+	var remaining: float = tongue_limit - tongue_len
+	
+	if remaining <= 1:
 		velocity = Vector2.ZERO
 		return
 	
@@ -50,12 +53,30 @@ func destroy() -> void:
 
 func add_position_to_path() -> void:
 	var new_pos = player_frog.to_local(global_position)
-	if len(tongue_path) == 0:
+	var tongue_len: float = calculate_tongue_length()
+	
+	if tongue_path.is_empty():
 		tongue_path.append(new_pos)
 		return
 	
+	var prev_pos: Vector2 = tongue_path[-1]
+	var remaining: float = tongue_limit - tongue_len
+	var distance: float = prev_pos.distance_to(new_pos)
+	
+	if distance > remaining:
+		new_pos = prev_pos + (new_pos - prev_pos).normalized() * remaining
+	
 	if tongue_path[-1] != new_pos:
 		tongue_path.append(new_pos)
+
+func calculate_tongue_length() -> float:
+	var dist: float = 0
+	for idx in range(0,len(tongue_path)):
+		if idx == 0: continue
+		var curr = tongue_path[idx]
+		var prev = tongue_path[idx-1]
+		dist += curr.distance_to(prev)
+	return dist
 
 func _physics_process(_delta: float) -> void:
 	player_frog.queue_redraw()

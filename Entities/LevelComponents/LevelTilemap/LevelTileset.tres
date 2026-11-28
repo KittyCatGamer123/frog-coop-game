@@ -5,7 +5,7 @@
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a5apg"]
 texture = ExtResource("1_g54lq")
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.8793716, -6.8793707, -5.896604, -8, 5.528068, -8, 6.8793716, -7.002217, 8, -5.40522, 8, 6.2651424, 8, 7.125063, 5.8966045, 8, -6.142296, 8, -7.1067877, 7.0052633, -8, 6.6336803, -8, -5.6509123)
 
 [resource]
 physics_layer_0/collision_layer = 3

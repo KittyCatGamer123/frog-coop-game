@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 		player_movement()
 	
 	if tongue_mode_active:
-		tongue_length_label.text = str(TongueLengthLimit - len(tongue_object.tongue_path))
+		tongue_length_label.text = str(floor(tongue_object.tongue_limit - tongue_object.calculate_tongue_length()))
 	
 	move_and_slide()
 
