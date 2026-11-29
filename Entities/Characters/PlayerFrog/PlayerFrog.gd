@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 		player_movement()
 	
 	if tongue_mode_active:
-		tongue_length_label.text = str(floor(tongue_object.tongue_limit - tongue_object.calculate_tongue_length()))
+		tongue_length_label.text = str(int(tongue_object.tongue_limit - tongue_object.calculate_tongue_length()))
 	
 	move_and_slide()
 
@@ -99,8 +99,15 @@ func _draw() -> void:
 	if tongue_object == null:
 		return
 	
-	if tongue_object.tongue_path.size() < 2:
+	var tongue_path = tongue_object.tongue_path.duplicate()
+	
+	if tongue_path.size() < 2:
 		return
 	
-	for i in range(1, tongue_object.tongue_path.size()):
-		draw_line(tongue_object.tongue_path[i - 1], tongue_object.tongue_path[i], Color("#ff7373"), 1.5, true)
+	if tongue_object.alive:
+		tongue_path.insert(0,Vector2(0,0))
+	else:
+		tongue_path.append(Vector2(0,0))
+	
+	for i in range(1, tongue_path.size()):
+		draw_line(tongue_path[i - 1], tongue_path[i], Color("#ff7373"), 1.5, true)
