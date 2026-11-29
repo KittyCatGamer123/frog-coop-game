@@ -133,7 +133,7 @@ explosiveness = 0.97
 process_material = SubResource("ParticleProcessMaterial_am13a")
 
 [node name="MoveableBox" parent="." unique_id=1096916705 groups=["Moveable"] instance=ExtResource("7_peglh")]
-position = Vector2(4, 101)
+position = Vector2(266, 50)
 boxTexture = ExtResource("4_02pm4")
 
 [connection signal="body_entered" from="Button/Area2D" to="Button" method="body_entered"]

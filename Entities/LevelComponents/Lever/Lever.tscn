@@ -11,7 +11,8 @@ size = Vector2(32, 8)
 
 [node name="Lever" type="StaticBody2D" unique_id=486372098]
 script = ExtResource("1_pk3hn")
-SingleUse = true
+TimerUse = false
+TimerNum = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2125257029]
 position = Vector2(16, 2)

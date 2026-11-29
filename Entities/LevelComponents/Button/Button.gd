@@ -93,5 +93,6 @@ func on_body_exit(body: Node2D) -> void:
 	if SingleUse:
 		return
 	
-	if (body is Tongue) or ((body is Frog) and (AllowBodyPress)):
+	if (body is Tongue) or ((body is Frog) and (AllowBodyPress)) or (body is MoveableBox):
+		button_activate()
 		button_plate.visible = true
