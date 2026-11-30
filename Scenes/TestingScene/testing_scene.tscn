@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://kw31jbveb5c3" path="res://Scenes/TestingScene/LevelScene.gd" id="1_0hi6p"]
 [ext_resource type="TileSet" uid="uid://b660dkg26kvyd" path="res://Entities/LevelComponents/LevelTilemap/LevelTileset.tres" id="1_bc8an"]
 [ext_resource type="PackedScene" uid="uid://gpx2pwp5u0ig" path="res://Entities/Characters/PlayerFrog/PlayerFrog.tscn" id="2_a5apg"]
+[ext_resource type="PackedScene" uid="uid://brx5a7glscm73" path="res://Entities/UI/game_ui.tscn" id="2_peglh"]
 [ext_resource type="PackedScene" uid="uid://ct247nsgcyspb" path="res://Entities/LevelComponents/Button/Button.tscn" id="3_dlj7s"]
 [ext_resource type="PackedScene" uid="uid://d287svme356tx" path="res://Entities/LevelComponents/Liquid/LevelLiquid.tscn" id="3_gcdjp"]
 [ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="4_02pm4"]
@@ -55,7 +56,7 @@ anim_offset_max = 1.0
 script = ExtResource("1_0hi6p")
 NodesDisabledOnStart = [NodePath("TileMap-Toggle1")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=956631828]
+[node name="GameUI" parent="." unique_id=1912629281 instance=ExtResource("2_peglh")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=471248184]
 zoom = Vector2(1.5, 1.5)
