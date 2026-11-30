@@ -30,6 +30,8 @@ var in_water: bool = false
 
 func _ready() -> void:
 	is_editor = Engine.is_editor_hint()
+	if not is_editor:
+		CheckpointManager._apply_to(self)
 	sprite_frames.flip_h = (global_position.x >= 0)
 	tongue_length_label.text = str(TongueLengthLimit)
 	set_frog(Type)

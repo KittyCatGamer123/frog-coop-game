@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Global="*uid://dt6qot77mwiwc"
 Tools="*uid://dt7hhowfbu3gv"
+CheckpointManager="*uid://b56yk7cjwxuyn"
 
 [display]
 
