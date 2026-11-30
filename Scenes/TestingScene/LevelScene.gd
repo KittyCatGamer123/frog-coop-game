@@ -6,8 +6,20 @@ class_name Level
 var NodesDisabled: Array[Node] = []
 @export var NodesDisabledOnStart: Array[Node] = []
 
+## The overall timer for the Level for the players to complete.
+@export var level_timer: float = 100
+
+var game_active: bool = false
+
+@onready var game_ui: GameUI = $GameUI
+
 func _ready() -> void:
 	disable_nodes_in_list()
+	start_game()
+
+func start_game() -> void:
+	game_ui.start_game()
+	game_active = true
 
 func toggle_node(obj: Node) -> void:
 	if obj in NodesDisabled:
