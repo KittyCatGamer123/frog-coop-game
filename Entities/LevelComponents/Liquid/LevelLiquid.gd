@@ -3,10 +3,11 @@ extends Area2D
 class_name LevelLiquid
 
 var is_editor = false
-enum LiquidType { POSION, WATER }
+enum LiquidType { POSION, WATER, DEATH }
 const LiquidColours = {
 	LiquidType.POSION: Color("65994eaa"),
-	LiquidType.WATER: Color("4e8f99aa")
+	LiquidType.WATER: Color("4e8f99aa"),
+	LiquidType.DEATH: Color("994e80aa")
 }
 
 @export var Type := LiquidType.POSION: 
@@ -22,5 +23,9 @@ func set_liquid(liquid: LiquidType) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Frog:
+		if body.Type == LiquidType.DEATH:
+			get_tree().reload_current_scene()
+			return
+		
 		if body.Type != Type:
 			get_tree().reload_current_scene()
