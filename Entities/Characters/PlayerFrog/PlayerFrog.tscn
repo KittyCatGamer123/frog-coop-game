@@ -47,7 +47,8 @@ size = Vector2(14, 1)
 
 [node name="Frog" type="CharacterBody2D" unique_id=455071652]
 script = ExtResource("1_rwmoa")
-TongueLengthLimit = 50
+JumpForce = -275.0
+TongueLengthLimit = 120
 
 [node name="SpriteFrames" type="AnimatedSprite2D" parent="." unique_id=1421146517]
 position = Vector2(2, -1)
