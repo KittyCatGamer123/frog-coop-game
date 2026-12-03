@@ -146,11 +146,11 @@ position = Vector2(-51, 149)
 index = 1
 checkpointTexture = ExtResource("4_02pm4")
 
-[node name="Firefly" parent="." unique_id=1261588188 instance=ExtResource("9_124ar")]
-position = Vector2(52, 141)
-
 [node name="Coin" parent="." unique_id=1121543404 instance=ExtResource("11_ni5xp")]
 position = Vector2(276, 162)
+
+[node name="Firefly" parent="." unique_id=1261588188 instance=ExtResource("9_124ar")]
+position = Vector2(269, 191)
 
 [connection signal="body_entered" from="Button/Area2D" to="Button" method="body_entered"]
 
