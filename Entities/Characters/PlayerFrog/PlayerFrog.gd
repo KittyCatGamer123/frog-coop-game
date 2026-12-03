@@ -21,21 +21,19 @@ var tongue_scene = load("res://Entities/Characters/Tongue/Tongue.tscn")
 @export var Type := FrogType.TREE: 
 	set(v): Type = v; set_frog(v);
 	get: return Type
-<<<<<<< HEAD
-@export var MovementSpeed: float = 250.0
-@export var JumpForce: float = -300.0
-@export var PushForce: float = 100.0
-@export var MaxVel: float = 150
-@export var TongueLengthLimit: int = 25
-=======
 
 @export var MaxMovementSpeed: float = 250.0
 @export var AccelerationSpeed: float = 1000.0
 @export var DecelerationSpeed: float = 1200.0
 @export var JumpForce: float = 300.0
-@export var TongueLengthLimit: int = 120
 
->>>>>>> main
+# How much the jump is dampened after letting go of jump. 
+# Higher number = more float, lower number = sharper fall
+@export var JumpDamping: float = 0.3
+
+@export var TongueLengthLimit: int = 120
+@export var PushForce: float = 100.0
+
 var in_water: bool = false
 
 var start_pos: Vector2
@@ -71,11 +69,11 @@ func player_jump() -> void:
 	
 	var jump_id = frog_name+"_jump"
 	
-	if Input.is_action_just_pressed(jump_id):
+	if Input.is_action_just_pressed(jump_id) and (is_on_floor()):
 		velocity.y = -JumpForce
 	
 	if Input.is_action_just_released(jump_id) and velocity.y < 0:
-		velocity.y *= 0.3
+		velocity.y *= JumpDamping
 
 func animation_frame_update(direction) -> void:
 	sprite_frames.flip_h = (direction == -1)
@@ -115,7 +113,7 @@ func _physics_process(delta: float) -> void:
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
 		var collision_moveable = collision.get_collider()
-		if collision_moveable.is_in_group("Moveable") and abs(collision_moveable.get_linear_velocity().x) < MaxVel:
+		if collision_moveable.is_in_group("Moveable") and abs(collision_moveable.get_linear_velocity().x) < MaxMovementSpeed:
 			collision_moveable.apply_central_impulse(collision.get_normal() * -PushForce)
 		
 	
