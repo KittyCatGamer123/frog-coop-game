@@ -21,9 +21,13 @@ var tongue_scene = load("res://Entities/Characters/Tongue/Tongue.tscn")
 @export var Type := FrogType.TREE: 
 	set(v): Type = v; set_frog(v);
 	get: return Type
-@export var MovementSpeed: float = 250.0
-@export var JumpForce: float = -300.0
-@export var TongueLengthLimit: int = 25
+
+@export var MaxMovementSpeed: float = 250.0
+@export var AccelerationSpeed: float = 1000.0
+@export var DecelerationSpeed: float = 1200.0
+@export var JumpForce: float = 300.0
+@export var TongueLengthLimit: int = 120
+
 var in_water: bool = false
 
 func _ready() -> void:
@@ -35,26 +39,30 @@ func _ready() -> void:
 func set_frog(type: FrogType) -> void:
 	frog_name = type_name[type]
 	if sprite_frames:
-		sprite_frames.play(frog_name)
+		sprite_frames.play(frog_name + "-template")
 
-func player_movement() -> void:
-	var direction: float = Input.get_axis(frog_name+"_left", frog_name+"_right")
-	if direction != 0:
-		velocity.x = MovementSpeed * direction
-		animation_frame_update(direction)
-	else:
-		velocity.x = 0
-
-func player_jump() -> void:
-	if (not is_on_floor()) and (not in_water):
+func player_movement(delta: float) -> void:
+	if tongue_mode_active:
 		return
 	
-	if player_above_cast.is_colliding():
-		var above_frog = player_above_cast.get_collider()
-		if above_frog is Frog:
-			above_frog.player_jump()
+	var direction: float = Input.get_axis(frog_name+"_left", frog_name+"_right")
+	if direction != 0:
+		velocity.x = move_toward(velocity.x, direction * MaxMovementSpeed, AccelerationSpeed * delta)
+		animation_frame_update(direction)
+	else:
+		velocity.x = move_toward(velocity.x, 0, DecelerationSpeed * delta)
+
+func player_jump() -> void:
+	if tongue_mode_active:
+		return
 	
-	velocity.y = JumpForce
+	var jump_id = frog_name+"_jump"
+	
+	if Input.is_action_just_pressed(jump_id):
+		velocity.y = -JumpForce
+	
+	if Input.is_action_just_released(jump_id) and velocity.y < 0:
+		velocity.y *= 0.3
 
 func animation_frame_update(direction) -> void:
 	sprite_frames.flip_h = (direction == -1)
@@ -85,10 +93,8 @@ func _physics_process(delta: float) -> void:
 				in_water = true
 				break
 	
-	if not tongue_mode_active:
-		if Input.is_action_just_pressed(frog_name+"_jump"):
-			player_jump()
-		player_movement()
+	player_movement(delta)
+	player_jump()
 	
 	if tongue_mode_active:
 		tongue_length_label.text = str(int(tongue_object.tongue_limit - tongue_object.calculate_tongue_length()))

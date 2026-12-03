@@ -14,12 +14,17 @@ region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rwmoa"]
 animations = [{
+"frames": [],
+"loop": 1,
+"name": &"tree",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3fjhu")
 }],
 "loop": 0,
-"name": &"tree",
+"name": &"tree-template",
 "speed": 0.0
 }, {
 "frames": [{
@@ -27,7 +32,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_gu67w")
 }],
 "loop": 0,
-"name": &"water",
+"name": &"water-template",
 "speed": 5.0
 }]
 
@@ -47,12 +52,11 @@ size = Vector2(14, 1)
 
 [node name="Frog" type="CharacterBody2D" unique_id=455071652]
 script = ExtResource("1_rwmoa")
-TongueLengthLimit = 50
 
 [node name="SpriteFrames" type="AnimatedSprite2D" parent="." unique_id=1421146517]
 position = Vector2(2, -1)
 sprite_frames = SubResource("SpriteFrames_rwmoa")
-animation = &"tree"
+animation = &"tree-template"
 flip_h = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=497265433]
