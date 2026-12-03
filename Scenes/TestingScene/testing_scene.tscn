@@ -9,7 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="4_02pm4"]
 [ext_resource type="PackedScene" uid="uid://cbavxgyikar5c" path="res://Entities/LevelComponents/MoveableBox/MoveableBox.tscn" id="7_peglh"]
 [ext_resource type="PackedScene" uid="uid://bs65egd1ns6lk" path="res://Entities/LevelComponents/Checkpoint/Checkpoint.tscn" id="8_viqc3"]
-[ext_resource type="PackedScene" uid="uid://ceq3yiwf3yv60" path="res://Entities/LevelComponents/Fireflies/Firefly.tscn" id="9_124ar"]
+[ext_resource type="PackedScene" uid="uid://ceq3yiwf3yv60" path="res://Entities/LevelComponents/Collectables/Fireflies/Firefly.tscn" id="9_124ar"]
+[ext_resource type="PackedScene" uid="uid://cbb6khdui7ori" path="res://Entities/LevelComponents/Collectables/Coins/Coin.tscn" id="11_ni5xp"]
 
 [sub_resource type="Gradient" id="Gradient_gcdjp"]
 offsets = PackedFloat32Array(0, 0.25, 0.6830065, 1)
@@ -136,8 +137,8 @@ lifetime = 4.0
 explosiveness = 0.97
 process_material = SubResource("ParticleProcessMaterial_am13a")
 
-[node name="MoveableBox" parent="." unique_id=1096916705 groups=["Moveable"] instance=ExtResource("7_peglh")]
-position = Vector2(266, 50)
+[node name="MoveableBox" parent="." unique_id=1096916705 instance=ExtResource("7_peglh")]
+position = Vector2(141, 216)
 boxTexture = ExtResource("4_02pm4")
 
 [node name="Checkpoint" parent="." unique_id=86660075 instance=ExtResource("8_viqc3")]
@@ -147,6 +148,9 @@ checkpointTexture = ExtResource("4_02pm4")
 
 [node name="Firefly" parent="." unique_id=1261588188 instance=ExtResource("9_124ar")]
 position = Vector2(52, 141)
+
+[node name="Coin" parent="." unique_id=1121543404 instance=ExtResource("11_ni5xp")]
+position = Vector2(276, 162)
 
 [connection signal="body_entered" from="Button/Area2D" to="Button" method="body_entered"]
 

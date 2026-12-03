@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ceq3yiwf3yv60"]
 
-[ext_resource type="Script" uid="uid://dbpebb4tkbo1a" path="res://Entities/LevelComponents/Fireflies/firefly.gd" id="1_ycden"]
+[ext_resource type="Script" uid="uid://dbpebb4tkbo1a" path="res://Entities/LevelComponents/Collectables/Fireflies/firefly.gd" id="1_ycden"]
 [ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="2_djb8n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5i16x"]
