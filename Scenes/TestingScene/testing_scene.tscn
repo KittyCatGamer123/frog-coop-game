@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="4_02pm4"]
 [ext_resource type="PackedScene" uid="uid://cbavxgyikar5c" path="res://Entities/LevelComponents/MoveableBox/MoveableBox.tscn" id="7_peglh"]
 [ext_resource type="PackedScene" uid="uid://bs65egd1ns6lk" path="res://Entities/LevelComponents/Checkpoint/Checkpoint.tscn" id="8_viqc3"]
+[ext_resource type="PackedScene" uid="uid://ceq3yiwf3yv60" path="res://Entities/LevelComponents/Fireflies/Firefly.tscn" id="9_124ar"]
 
 [sub_resource type="Gradient" id="Gradient_gcdjp"]
 offsets = PackedFloat32Array(0, 0.25, 0.6830065, 1)
@@ -109,13 +110,13 @@ color = Color(0.39607844, 0.6, 0.30588236, 0.6666667)
 
 [node name="Water" parent="." unique_id=44827135 instance=ExtResource("3_gcdjp")]
 position = Vector2(336, 64)
-Type = 2
+Type = 1
 
 [node name="CollisionPolygon2D" parent="Water" index="0" unique_id=1319563499]
 polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35, 0, 39, 0, 42, 1, 45, 2, 48, 0, 48, 160, 0, 160, 0, 0)
 
 [node name="Polygon2D" parent="Water" index="1" unique_id=1742014653]
-color = Color(0.6, 0.30588236, 0.5019608, 0.6666667)
+color = Color(0.30588236, 0.56078434, 0.6, 0.6666667)
 polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35, 0, 39, 0, 42, 1, 45, 2, 48, 0, 48, 160, 0, 160, 0, 0)
 
 [node name="Confetti1" type="GPUParticles2D" parent="." unique_id=808450959]
@@ -144,6 +145,9 @@ boxTexture = ExtResource("4_02pm4")
 position = Vector2(-51, 149)
 index = 1
 checkpointTexture = ExtResource("4_02pm4")
+
+[node name="Firefly" parent="." unique_id=1261588188 instance=ExtResource("9_124ar")]
+position = Vector2(52, 141)
 
 [connection signal="body_entered" from="Button/Area2D" to="Button" method="body_entered"]
 
