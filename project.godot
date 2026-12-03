@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="frog-coop-game"
-run/main_scene="uid://b58bwkvjvp0of"
+run/main_scene="uid://b7pb34sqitv5k"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
