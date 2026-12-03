@@ -28,8 +28,11 @@ var tongue_scene = load("res://Entities/Characters/Tongue/Tongue.tscn")
 @export var TongueLengthLimit: int = 25
 var in_water: bool = false
 
+var start_pos: Vector2
+
 func _ready() -> void:
 	is_editor = Engine.is_editor_hint()
+	start_pos = global_position
 	if not is_editor:
 		CheckpointManager._apply_to(self)
 	sprite_frames.flip_h = (global_position.x >= 0)
@@ -122,3 +125,8 @@ func _draw() -> void:
 	
 	for i in range(1, tongue_path.size()):
 		draw_line(tongue_path[i - 1], tongue_path[i], Color("#ff7373"), 1.5, true)
+
+func _respawn() -> void:
+	velocity = Vector2.ZERO
+	global_position = start_pos
+	CheckpointManager._apply_to(self)
