@@ -69,7 +69,7 @@ func player_jump() -> void:
 	
 	var jump_id = frog_name+"_jump"
 	
-	if Input.is_action_just_pressed(jump_id) and (is_on_floor()):
+	if Input.is_action_just_pressed(jump_id) and (is_on_floor() or in_water):
 		velocity.y = -JumpForce
 	
 	if Input.is_action_just_released(jump_id) and velocity.y < 0:
