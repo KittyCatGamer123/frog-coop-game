@@ -14,12 +14,17 @@ region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rwmoa"]
 animations = [{
+"frames": [],
+"loop": 1,
+"name": &"tree",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3fjhu")
 }],
 "loop": 0,
-"name": &"tree",
+"name": &"tree-template",
 "speed": 0.0
 }, {
 "frames": [{
@@ -27,7 +32,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_gu67w")
 }],
 "loop": 0,
-"name": &"water",
+"name": &"water-template",
 "speed": 5.0
 }]
 
@@ -42,14 +47,20 @@ font_size = 10
 outline_size = 3
 outline_color = Color(0, 0, 0, 1)
 
+<<<<<<< HEAD
 [node name="Frog" type="CharacterBody2D" unique_id=455071652 groups=["Frog"]]
+=======
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ay4j"]
+size = Vector2(14, 1)
+
+[node name="Frog" type="CharacterBody2D" unique_id=455071652]
+>>>>>>> main
 script = ExtResource("1_rwmoa")
-TongueLengthLimit = 50
 
 [node name="SpriteFrames" type="AnimatedSprite2D" parent="." unique_id=1421146517]
 position = Vector2(2, -1)
 sprite_frames = SubResource("SpriteFrames_rwmoa")
-animation = &"tree"
+animation = &"tree-template"
 flip_h = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=497265433]
@@ -81,3 +92,11 @@ offset_bottom = -15.0
 text = "50"
 label_settings = SubResource("LabelSettings_uh2m6")
 horizontal_alignment = 1
+
+[node name="HeadStaticBody" type="StaticBody2D" parent="." unique_id=1010817871]
+position = Vector2(-5, -7)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeadStaticBody" unique_id=668007514]
+position = Vector2(7, 0.5)
+shape = SubResource("RectangleShape2D_1ay4j")

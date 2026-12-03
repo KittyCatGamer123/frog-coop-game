@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://brx5a7glscm73"]
+
+[ext_resource type="Script" uid="uid://6pyox16cgcif" path="res://Entities/UI/GameUI.gd" id="1_vk3hd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vk3hd"]
+font_size = 35
+
+[node name="GameUI" type="CanvasLayer" unique_id=1912629281]
+script = ExtResource("1_vk3hd")
+
+[node name="Interface" type="Control" parent="." unique_id=1325815272]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="TimerPanel" type="ColorRect" parent="Interface" unique_id=1481914095]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -106.0
+offset_right = 106.0
+offset_bottom = 84.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 0.6901961)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/TimerPanel" unique_id=1487671507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Title" type="Label" parent="Interface/TimerPanel/VBoxContainer" unique_id=1471318810]
+layout_mode = 2
+text = "Time Remaining"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Interface/TimerPanel/VBoxContainer" unique_id=1202589078]
+layout_mode = 2
+text = "00:00"
+label_settings = SubResource("LabelSettings_vk3hd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1291319509]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
