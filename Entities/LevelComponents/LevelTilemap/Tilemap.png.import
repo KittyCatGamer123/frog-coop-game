@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkx8jh6pyl61w"
-path="res://.godot/imported/TilemapNew.png-23497e80e62ae06bc621fd66e73d7122.ctex"
+uid="uid://ba1atimuw7v3n"
+path="res://.godot/imported/Tilemap.png-284cf52e3d892271b02c13e4d82628b2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Entities/LevelComponents/LevelTilemap/TilemapNew.png"
-dest_files=["res://.godot/imported/TilemapNew.png-23497e80e62ae06bc621fd66e73d7122.ctex"]
+source_file="res://Entities/LevelComponents/LevelTilemap/Tilemap.png"
+dest_files=["res://.godot/imported/Tilemap.png-284cf52e3d892271b02c13e4d82628b2.ctex"]
 
 [params]
 
