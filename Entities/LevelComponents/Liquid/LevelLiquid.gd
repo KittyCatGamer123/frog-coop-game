@@ -24,8 +24,10 @@ func set_liquid(liquid: LiquidType) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Frog:
 		if body.Type == LiquidType.DEATH:
-			get_tree().reload_current_scene()
+			for frog in get_tree().get_nodes_in_group("Frog"):
+				frog._respawn()
 			return
 		
 		if body.Type != Type:
-			get_tree().reload_current_scene()
+			for frog in get_tree().get_nodes_in_group("Frog"):
+				frog._respawn()

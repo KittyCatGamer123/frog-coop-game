@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cbb6khdui7ori"]
+
+[ext_resource type="Script" uid="uid://dl51iukkcxhke" path="res://Entities/LevelComponents/Collectables/Coins/coin.gd" id="1_3kt3n"]
+[ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="1_q014r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(16, 16)
+
+[node name="Coin" type="Area2D" unique_id=1121543404]
+script = ExtResource("1_3kt3n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1296313893]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=755834915]
+modulate = Color(0.9170952, 0.7952294, 0, 1)
+texture = ExtResource("1_q014r")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

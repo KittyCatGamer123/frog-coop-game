@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bs65egd1ns6lk"]
+
+[ext_resource type="Script" uid="uid://c0r1qumgagwrd" path="res://Entities/LevelComponents/Checkpoint/checkpoint.gd" id="1_s4htr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="Checkpoint" type="Area2D" unique_id=86660075]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_s4htr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1084494170]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1372069787]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="TreeSpawn" type="Marker2D" parent="." unique_id=230732553]
+position = Vector2(-16, 0)
+
+[node name="WaterSpawn" type="Marker2D" parent="." unique_id=1921576819]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

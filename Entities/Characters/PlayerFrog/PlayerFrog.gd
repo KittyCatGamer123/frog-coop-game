@@ -26,12 +26,23 @@ var tongue_scene = load("res://Entities/Characters/Tongue/Tongue.tscn")
 @export var AccelerationSpeed: float = 1000.0
 @export var DecelerationSpeed: float = 1200.0
 @export var JumpForce: float = 300.0
+
+# How much the jump is dampened after letting go of jump. 
+# Higher number = more float, lower number = sharper fall
+@export var JumpDamping: float = 0.3
+
 @export var TongueLengthLimit: int = 120
+@export var PushForce: float = 100.0
 
 var in_water: bool = false
 
+var start_pos: Vector2
+
 func _ready() -> void:
 	is_editor = Engine.is_editor_hint()
+	start_pos = global_position
+	if not is_editor:
+		CheckpointManager._apply_to(self)
 	sprite_frames.flip_h = (global_position.x >= 0)
 	tongue_length_label.text = str(TongueLengthLimit)
 	set_frog(Type)
@@ -58,11 +69,11 @@ func player_jump() -> void:
 	
 	var jump_id = frog_name+"_jump"
 	
-	if Input.is_action_just_pressed(jump_id):
+	if Input.is_action_just_pressed(jump_id) and (is_on_floor()):
 		velocity.y = -JumpForce
 	
 	if Input.is_action_just_released(jump_id) and velocity.y < 0:
-		velocity.y *= 0.3
+		velocity.y *= JumpDamping
 
 func animation_frame_update(direction) -> void:
 	sprite_frames.flip_h = (direction == -1)
@@ -99,6 +110,13 @@ func _physics_process(delta: float) -> void:
 	if tongue_mode_active:
 		tongue_length_label.text = str(int(tongue_object.tongue_limit - tongue_object.calculate_tongue_length()))
 	
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collision_moveable = collision.get_collider()
+		if collision_moveable.is_in_group("Moveable") and abs(collision_moveable.get_linear_velocity().x) < MaxMovementSpeed:
+			collision_moveable.apply_central_impulse(collision.get_normal() * -PushForce)
+		
+	
 	move_and_slide()
 
 func _draw() -> void:
@@ -117,3 +135,8 @@ func _draw() -> void:
 	
 	for i in range(1, tongue_path.size()):
 		draw_line(tongue_path[i - 1], tongue_path[i], Color("#ff7373"), 1.5, true)
+
+func _respawn() -> void:
+	velocity = Vector2.ZERO
+	global_position = start_pos
+	CheckpointManager._apply_to(self)
