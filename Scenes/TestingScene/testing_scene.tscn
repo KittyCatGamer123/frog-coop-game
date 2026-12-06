@@ -11,6 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://bs65egd1ns6lk" path="res://Entities/LevelComponents/Checkpoint/Checkpoint.tscn" id="8_viqc3"]
 [ext_resource type="PackedScene" uid="uid://ceq3yiwf3yv60" path="res://Entities/LevelComponents/Collectables/Fireflies/Firefly.tscn" id="9_124ar"]
 [ext_resource type="PackedScene" uid="uid://cbb6khdui7ori" path="res://Entities/LevelComponents/Collectables/Coins/Coin.tscn" id="11_ni5xp"]
+[ext_resource type="Script" uid="uid://dwerypyebxjqw" path="res://Entities/LevelComponents/Targets/targetChecker.gd" id="12_4cru3"]
+[ext_resource type="Script" uid="uid://buin2jkltvxl1" path="res://Entities/LevelComponents/Targets/target.gd" id="13_5um5a"]
+[ext_resource type="Texture2D" uid="uid://cgo5w4e82vjp" path="res://Entities/LevelComponents/Targets/WaterTarget.png" id="14_7121s"]
+[ext_resource type="Texture2D" uid="uid://3ebqvvlxysaw" path="res://Entities/LevelComponents/Targets/TreeTarget.png" id="15_j7sio"]
 
 [sub_resource type="Gradient" id="Gradient_gcdjp"]
 offsets = PackedFloat32Array(0, 0.25, 0.6830065, 1)
@@ -55,6 +59,9 @@ hue_variation_max = 0.019999977
 anim_speed_min = 2.0
 anim_speed_max = 5.0
 anim_offset_max = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 8.0
 
 [node name="TestingScene" type="Node2D" unique_id=1595083842 node_paths=PackedStringArray("NodesDisabledOnStart")]
 script = ExtResource("1_0hi6p")
@@ -152,7 +159,40 @@ position = Vector2(276, 162)
 [node name="Firefly" parent="." unique_id=1261588188 instance=ExtResource("9_124ar")]
 position = Vector2(269, 191)
 
+[node name="Targets" type="Node2D" parent="." unique_id=2003471227 node_paths=PackedStringArray("targets")]
+position = Vector2(157, 159)
+script = ExtResource("12_4cru3")
+targets = [NodePath("WaterTarget"), NodePath("TreeTarget")]
+
+[node name="WaterTarget" type="Area2D" parent="Targets" unique_id=1653708953]
+position = Vector2(130, 34)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("13_5um5a")
+
+[node name="Sprite2D" type="Sprite2D" parent="Targets/WaterTarget" unique_id=1057573171]
+texture = ExtResource("14_7121s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Targets/WaterTarget" unique_id=1323825503]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="TreeTarget" type="Area2D" parent="Targets" unique_id=1548874126]
+position = Vector2(-429, 33)
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("13_5um5a")
+
+[node name="Sprite2D" type="Sprite2D" parent="Targets/TreeTarget" unique_id=2107067132]
+texture = ExtResource("15_j7sio")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Targets/TreeTarget" unique_id=1022499565]
+shape = SubResource("CircleShape2D_g4v7s")
+
 [connection signal="body_entered" from="Button/Area2D" to="Button" method="body_entered"]
+[connection signal="body_entered" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_entered"]
+[connection signal="body_exited" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_exited"]
+[connection signal="body_entered" from="Targets/TreeTarget" to="Targets/TreeTarget" method="_on_body_entered"]
+[connection signal="body_exited" from="Targets/TreeTarget" to="Targets/TreeTarget" method="_on_body_exited"]
 
 [editable path="Button"]
 [editable path="Posion"]
