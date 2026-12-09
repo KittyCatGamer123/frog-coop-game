@@ -14,5 +14,7 @@ func _checkWin() -> void:
 	
 	if targets.all(func(target): return target.targetHit):
 		winner = true
-		# Temp until screen is put in
+		
+		get_tree().current_scene.get_node("GameUI").finishLevel()
+		
 		print("level completed")
