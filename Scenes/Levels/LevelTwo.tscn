@@ -71,10 +71,10 @@ position = Vector2(400, 479)
 zoom = Vector2(1.5, 1.5)
 
 [node name="TreeFrog" parent="." unique_id=455071652 instance=ExtResource("4_kpw33")]
-position = Vector2(279, 487.5268)
+position = Vector2(43, 646.6987)
 
 [node name="WaterFrog" parent="." unique_id=1363862829 instance=ExtResource("4_kpw33")]
-position = Vector2(419, 476.51486)
+position = Vector2(461, 645.6977)
 Type = 1
 
 [node name="WaterTarget" type="Sprite2D" parent="." unique_id=1440089535]
@@ -129,43 +129,36 @@ scale = Vector2(0.1901904, 0.58816683)
 position = Vector2(303, 414)
 rotation = 0.0062172096
 scale = Vector2(0.17768127, 1.7091978)
-Type = 2
 
 [node name="LevelLiquid22" parent="Poison" unique_id=187977070 instance=ExtResource("6_3hbrn")]
 position = Vector2(605.99994, 417)
 rotation = 0.0062172096
 scale = Vector2(0.17768127, 1.7091978)
-Type = 2
 
 [node name="LevelLiquid10" parent="Poison" unique_id=519018349 instance=ExtResource("6_3hbrn")]
 position = Vector2(383.99997, 575.00006)
 rotation = 0.0062172096
 scale = Vector2(0.28931051, 0.5544593)
-Type = 2
 
 [node name="LevelLiquid20" parent="Poison" unique_id=683356244 instance=ExtResource("6_3hbrn")]
 position = Vector2(384.00003, 607.00006)
 rotation = 0.0062172096
 scale = Vector2(0.6898036, 0.5544593)
-Type = 2
 
 [node name="LevelLiquid18" parent="Poison" unique_id=1648954601 instance=ExtResource("6_3hbrn")]
 position = Vector2(415.99994, 543.00006)
 rotation = 0.0062172096
 scale = Vector2(0.28726956, 0.5544469)
-Type = 2
 
 [node name="LevelLiquid19" parent="Poison" unique_id=1259179519 instance=ExtResource("6_3hbrn")]
 position = Vector2(432, 544.00006)
 rotation = 0.0062172096
 scale = Vector2(0.2790903, 2.579917)
-Type = 2
 
 [node name="LevelLiquid15" parent="Poison" unique_id=810609263 instance=ExtResource("6_3hbrn")]
 position = Vector2(285, 506.00003)
 rotation = 0.0062172096
 scale = Vector2(3.5056596, 1.260243)
-Type = 1
 
 [node name="LevelLiquid16" parent="Poison" unique_id=1198195191 instance=ExtResource("6_3hbrn")]
 position = Vector2(496.99997, 334.00003)
