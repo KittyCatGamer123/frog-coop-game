@@ -3,6 +3,24 @@
 [ext_resource type="Script" uid="uid://c72skte6v0ar1" path="res://Entities/Characters/PlayerFrog/PlayerFrog.gd" id="1_rwmoa"]
 [ext_resource type="Texture2D" uid="uid://j6w8h1owehl7" path="res://Entities/Characters/PlayerFrog/ToxicFrogBlueBlue_Attack.png" id="2_qo4qu"]
 [ext_resource type="Texture2D" uid="uid://b17n15e323v5j" path="res://Entities/Characters/PlayerFrog/ToxicFrogGreenBrown_Attack.png" id="2_ukvjm"]
+[ext_resource type="AudioStream" uid="uid://dbv7ylp8m13ci" path="res://Audio/SFX/Frog/Jump/Jump.wav" id="4_acjr5"]
+[ext_resource type="AudioStream" uid="uid://da7vqbb8wlphk" path="res://Audio/SFX/Frog/Jump/Jump2.wav" id="5_kp416"]
+[ext_resource type="AudioStream" uid="uid://iiw46vepyobs" path="res://Audio/SFX/Frog/Jump/Jump3.wav" id="6_hyjrm"]
+[ext_resource type="AudioStream" uid="uid://b6obe407t03x1" path="res://Audio/SFX/Frog/Land.wav" id="7_2kify"]
+[ext_resource type="AudioStream" uid="uid://8py81vvnnlhu" path="res://Audio/SFX/Frog/Tongue/Tongue.wav" id="9_552oq"]
+[ext_resource type="AudioStream" uid="uid://ddr5tlta1tkc7" path="res://Audio/SFX/Frog/Tongue/Tongue2.wav" id="10_6gy7t"]
+[ext_resource type="AudioStream" uid="uid://dahgbi5ffrnyo" path="res://Audio/SFX/Frog/Tongue/Tongue3.wav" id="11_dw617"]
+[ext_resource type="AudioStream" uid="uid://dru1et617yerg" path="res://Audio/SFX/Frog/Tongue/Tongue4.wav" id="12_kn5pd"]
+[ext_resource type="AudioStream" uid="uid://csil22bc5nbsu" path="res://Audio/SFX/Frog/Tongue/Tongue5.wav" id="13_hxusi"]
+[ext_resource type="AudioStream" uid="uid://bjvhdxlqgbiq1" path="res://Audio/SFX/Frog/Tongue/Tongue6.wav" id="14_dw624"]
+[ext_resource type="AudioStream" uid="uid://ca668p0lcogrv" path="res://Audio/SFX/Frog/Tongue/Tongue7.wav" id="15_8ge4o"]
+[ext_resource type="AudioStream" uid="uid://cuwpgaap8y1v1" path="res://Audio/SFX/Frog/Step/Step1.wav" id="16_vuyk1"]
+[ext_resource type="AudioStream" uid="uid://ehgv52s8ku8p" path="res://Audio/SFX/Frog/Step/Step2.wav" id="17_2nspv"]
+[ext_resource type="AudioStream" uid="uid://wo7xw4gnf11b" path="res://Audio/SFX/Frog/Step/Step3.wav" id="18_or66g"]
+[ext_resource type="AudioStream" uid="uid://b4737juijuff7" path="res://Audio/SFX/Frog/WaterLand/WaterLand1.wav" id="18_pu1u1"]
+[ext_resource type="AudioStream" uid="uid://bg6jmdqxjv3sg" path="res://Audio/SFX/Frog/WaterLand/WaterLand2.wav" id="19_552oq"]
+[ext_resource type="AudioStream" uid="uid://06gc08gtnqbk" path="res://Audio/SFX/Frog/WaterJump/WaterJump1.wav" id="20_6gy7t"]
+[ext_resource type="AudioStream" uid="uid://n64f0thv5wrg" path="res://Audio/SFX/Frog/WaterJump/WaterJump2.wav" id="21_dw617"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3fjhu"]
 atlas = ExtResource("2_ukvjm")
@@ -50,6 +68,46 @@ outline_color = Color(0, 0, 0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ay4j"]
 size = Vector2(14, 2)
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fubib"]
+streams_count = 3
+stream_0/stream = ExtResource("4_acjr5")
+stream_1/stream = ExtResource("5_kp416")
+stream_2/stream = ExtResource("6_hyjrm")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hyjrm"]
+random_pitch = 1.0708452
+random_volume_offset_db = 1.55
+streams_count = 7
+stream_0/stream = ExtResource("9_552oq")
+stream_1/stream = ExtResource("10_6gy7t")
+stream_2/stream = ExtResource("11_dw617")
+stream_3/stream = ExtResource("12_kn5pd")
+stream_4/stream = ExtResource("13_hxusi")
+stream_5/stream = ExtResource("14_dw624")
+stream_6/stream = ExtResource("15_8ge4o")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_p6jvo"]
+random_pitch = 1.1440631
+random_volume_offset_db = 3.11
+streams_count = 3
+stream_0/stream = ExtResource("16_vuyk1")
+stream_1/stream = ExtResource("17_2nspv")
+stream_2/stream = ExtResource("18_or66g")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2kify"]
+random_pitch = 1.0696088
+random_volume_offset_db = 1.55
+streams_count = 2
+stream_0/stream = ExtResource("18_pu1u1")
+stream_1/stream = ExtResource("19_552oq")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6gy7t"]
+random_pitch = 1.1440631
+random_volume_offset_db = 1.55
+streams_count = 2
+stream_0/stream = ExtResource("20_6gy7t")
+stream_1/stream = ExtResource("21_dw617")
+
 [node name="Frog" type="CharacterBody2D" unique_id=455071652 groups=["Frog"]]
 script = ExtResource("1_rwmoa")
 
@@ -96,3 +154,30 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HeadStaticBody" unique_id=668007514]
 position = Vector2(7, 0)
 shape = SubResource("RectangleShape2D_1ay4j")
+
+[node name="SFX" type="Node2D" parent="." unique_id=60597779]
+
+[node name="JumpSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=265725015]
+stream = SubResource("AudioStreamRandomizer_fubib")
+volume_db = -18.467
+
+[node name="LandSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1116788798]
+stream = ExtResource("7_2kify")
+volume_db = -13.607
+
+[node name="TongueSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=409382127]
+stream = SubResource("AudioStreamRandomizer_hyjrm")
+volume_db = -17.496
+pitch_scale = 1.11
+
+[node name="StepSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=16544702]
+stream = SubResource("AudioStreamRandomizer_p6jvo")
+volume_db = -24.299
+
+[node name="WaterLandSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=703987064]
+stream = SubResource("AudioStreamRandomizer_2kify")
+volume_db = -18.467
+
+[node name="WaterJumpSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1347516651]
+stream = SubResource("AudioStreamRandomizer_6gy7t")
+volume_db = -16.523
