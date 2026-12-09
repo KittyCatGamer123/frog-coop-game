@@ -66,10 +66,12 @@ zoom = Vector2(1.5, 1.5)
 
 [node name="TreeFrog" parent="." unique_id=455071652 instance=ExtResource("4_dwuhe")]
 position = Vector2(273, 664)
+JumpForce = 275.0
 
 [node name="WaterFrog" parent="." unique_id=1613699115 instance=ExtResource("4_dwuhe")]
 position = Vector2(305, 663)
 Type = 1
+JumpForce = 275.0
 
 [node name="WaterTarget" type="Sprite2D" parent="." unique_id=1091817613]
 position = Vector2(385.00003, 270.00003)

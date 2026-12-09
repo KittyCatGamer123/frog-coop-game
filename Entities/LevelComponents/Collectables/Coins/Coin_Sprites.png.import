@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7f8d5odxgy4c"
-path="res://.godot/imported/TreeFrog_Open.png-b7c1e2729b0482d7de0f88f61bdfa431.ctex"
+uid="uid://iix6vtdv7281"
+path="res://.godot/imported/Coin_Sprites.png-d62a74f36e36562ce5228bf217bf1c26.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Entities/Characters/PlayerFrog/TreeFrog_Open.png"
-dest_files=["res://.godot/imported/TreeFrog_Open.png-b7c1e2729b0482d7de0f88f61bdfa431.ctex"]
+source_file="res://Entities/LevelComponents/Collectables/Coins/Coin_Sprites.png"
+dest_files=["res://.godot/imported/Coin_Sprites.png-d62a74f36e36562ce5228bf217bf1c26.ctex"]
 
 [params]
 

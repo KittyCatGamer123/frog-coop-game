@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://gpx2pwp5u0ig"]
 
 [ext_resource type="Script" uid="uid://c72skte6v0ar1" path="res://Entities/Characters/PlayerFrog/PlayerFrog.gd" id="1_rwmoa"]
-[ext_resource type="Texture2D" uid="uid://j6w8h1owehl7" path="res://Entities/Characters/PlayerFrog/ToxicFrogBlueBlue_Attack.png" id="2_qo4qu"]
-[ext_resource type="Texture2D" uid="uid://b17n15e323v5j" path="res://Entities/Characters/PlayerFrog/ToxicFrogGreenBrown_Attack.png" id="2_ukvjm"]
+[ext_resource type="Texture2D" uid="uid://bh8nrk0d0sdan" path="res://Entities/Characters/PlayerFrog/TreeFrog_Sprites.png" id="2_dw617"]
 [ext_resource type="AudioStream" uid="uid://dbv7ylp8m13ci" path="res://Audio/SFX/Frog/Jump/Jump.wav" id="4_acjr5"]
+[ext_resource type="Texture2D" uid="uid://dqj7ac7w7qp6y" path="res://Entities/Characters/PlayerFrog/WaterFrog_Sprites.png" id="5_kn5pd"]
 [ext_resource type="AudioStream" uid="uid://da7vqbb8wlphk" path="res://Audio/SFX/Frog/Jump/Jump2.wav" id="5_kp416"]
 [ext_resource type="AudioStream" uid="uid://iiw46vepyobs" path="res://Audio/SFX/Frog/Jump/Jump3.wav" id="6_hyjrm"]
 [ext_resource type="AudioStream" uid="uid://b6obe407t03x1" path="res://Audio/SFX/Frog/Land.wav" id="7_2kify"]
@@ -22,36 +22,173 @@
 [ext_resource type="AudioStream" uid="uid://06gc08gtnqbk" path="res://Audio/SFX/Frog/WaterJump/WaterJump1.wav" id="20_6gy7t"]
 [ext_resource type="AudioStream" uid="uid://n64f0thv5wrg" path="res://Audio/SFX/Frog/WaterJump/WaterJump2.wav" id="21_dw617"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3fjhu"]
-atlas = ExtResource("2_ukvjm")
-region = Rect2(0, 0, 48, 48)
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw617"]
+atlas = ExtResource("2_dw617")
+region = Rect2(84, 0, 21, 23)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gu67w"]
-atlas = ExtResource("2_qo4qu")
-region = Rect2(0, 0, 48, 48)
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn5pd"]
+atlas = ExtResource("2_dw617")
+region = Rect2(105, 0, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gy7t"]
+atlas = ExtResource("2_dw617")
+region = Rect2(63, 0, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrfgn"]
+atlas = ExtResource("2_dw617")
+region = Rect2(105, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxusi"]
+atlas = ExtResource("2_dw617")
+region = Rect2(0, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw624"]
+atlas = ExtResource("2_dw617")
+region = Rect2(21, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ge4o"]
+atlas = ExtResource("2_dw617")
+region = Rect2(42, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ny1vr"]
+atlas = ExtResource("2_dw617")
+region = Rect2(63, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nspv"]
+atlas = ExtResource("2_dw617")
+region = Rect2(84, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ys4i4"]
+atlas = ExtResource("5_kn5pd")
+region = Rect2(84, 0, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mytva"]
+atlas = ExtResource("5_kn5pd")
+region = Rect2(105, 0, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1r05"]
+atlas = ExtResource("5_kn5pd")
+region = Rect2(63, 0, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcguu"]
+atlas = ExtResource("5_kn5pd")
+region = Rect2(105, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_or66g"]
+atlas = ExtResource("5_kn5pd")
+region = Rect2(0, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dptww"]
+atlas = ExtResource("5_kn5pd")
+region = Rect2(21, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23yfo"]
+atlas = ExtResource("5_kn5pd")
+region = Rect2(42, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08ed1"]
+atlas = ExtResource("5_kn5pd")
+region = Rect2(63, 23, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxv1j"]
+atlas = ExtResource("5_kn5pd")
+region = Rect2(84, 23, 21, 23)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rwmoa"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw617")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn5pd")
+}],
 "loop": 1,
-"name": &"tree",
-"speed": 5.0
+"name": &"tree_idle",
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3fjhu")
+"texture": SubResource("AtlasTexture_6gy7t")
 }],
 "loop": 0,
-"name": &"tree-template",
+"name": &"tree_midair",
 "speed": 0.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gu67w")
+"texture": SubResource("AtlasTexture_wrfgn")
 }],
 "loop": 0,
-"name": &"water-template",
-"speed": 5.0
+"name": &"tree_tongue",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxusi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw624")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ge4o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ny1vr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nspv")
+}],
+"loop": 1,
+"name": &"tree_walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ys4i4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mytva")
+}],
+"loop": 1,
+"name": &"water_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1r05")
+}],
+"loop": 0,
+"name": &"water_midair",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcguu")
+}],
+"loop": 0,
+"name": &"water_tongue",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_or66g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dptww")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23yfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08ed1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxv1j")
+}],
+"loop": 1,
+"name": &"water_walk",
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uh2m6"]
@@ -111,12 +248,12 @@ stream_1/stream = ExtResource("21_dw617")
 [node name="Frog" type="CharacterBody2D" unique_id=455071652 groups=["Frog"]]
 script = ExtResource("1_rwmoa")
 JumpForce = -275.0
-TongueLengthLimit = 120
 
 [node name="SpriteFrames" type="AnimatedSprite2D" parent="." unique_id=1421146517]
-position = Vector2(2, -1)
+position = Vector2(2, -3.25)
+scale = Vector2(1.022, 1)
 sprite_frames = SubResource("SpriteFrames_rwmoa")
-animation = &"tree-template"
+animation = &"tree_tongue"
 flip_h = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=497265433]
@@ -128,10 +265,10 @@ position = Vector2(0, -6)
 target_position = Vector2(0, -1)
 
 [node name="SpawnTongueRight" type="Node2D" parent="." unique_id=746114711]
-position = Vector2(12, 1)
+position = Vector2(4, -1)
 
 [node name="SpawnTongueLeft" type="Node2D" parent="." unique_id=233719880]
-position = Vector2(-8, 1)
+position = Vector2(0, -1)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=712150675]
 
@@ -141,6 +278,7 @@ position = Vector2(2, 1)
 shape = SubResource("RectangleShape2D_acjr5")
 
 [node name="RemainingLength" type="Label" parent="." unique_id=477366673]
+visible = false
 offset_left = -20.0
 offset_top = -29.0
 offset_right = 20.0

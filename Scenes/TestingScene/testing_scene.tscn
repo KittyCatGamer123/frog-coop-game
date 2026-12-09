@@ -104,10 +104,12 @@ position = Vector2(16, 10)
 
 [node name="TreeFrog" parent="." unique_id=455071652 instance=ExtResource("2_a5apg")]
 position = Vector2(-312, 196)
+JumpForce = 275.0
 
 [node name="WaterFrog" parent="." unique_id=2002225906 instance=ExtResource("2_a5apg")]
 position = Vector2(312, 196)
 Type = 1
+JumpForce = 275.0
 
 [node name="Posion" parent="." unique_id=802626208 instance=ExtResource("3_gcdjp")]
 position = Vector2(-192, 196)
