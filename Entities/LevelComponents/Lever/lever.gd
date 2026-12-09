@@ -14,12 +14,15 @@ enum orientation_types { Ceiling, Right, Left }
 # Incase you want a lever that stays active permenantly
 @export var SingleUse: bool = false
 
+
+@export_category("Arrays")
 @export var EnableList: Array[Node] = []
 @export var DisableList: Array[Node] = []
 @export var ToggleList: Array[Node] = []
 
 @onready var lever_switch: Sprite2D = $LeverSwitch
 @onready var lever_trigger: Area2D = $Area2D
+
 
 const orientations = {
 	orientation_types.Ceiling: {
@@ -60,7 +63,7 @@ func _ready() -> void:
 
 
 
-func lever_on() -> void:
+func lever_switched() -> void:
 	for en in EnableList:
 		level_scene.enable_node(en)
 	for di in DisableList:
@@ -76,7 +79,7 @@ func lever_on() -> void:
 
 func body_entered(body: Node2D) -> void:
 	if body is Tongue:
-		lever_on()
+		lever_switched()
 		return
 
 

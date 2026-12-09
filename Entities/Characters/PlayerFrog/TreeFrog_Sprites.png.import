@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkx8jh6pyl61w"
-path="res://.godot/imported/TilemapNew.png-23497e80e62ae06bc621fd66e73d7122.ctex"
+uid="uid://bh8nrk0d0sdan"
+path="res://.godot/imported/TreeFrog_Sprites.png-cf0cbe483551766e5a1b10c05f5126a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Entities/LevelComponents/LevelTilemap/TilemapNew.png"
-dest_files=["res://.godot/imported/TilemapNew.png-23497e80e62ae06bc621fd66e73d7122.ctex"]
+source_file="res://Entities/Characters/PlayerFrog/TreeFrog_Sprites.png"
+dest_files=["res://.godot/imported/TreeFrog_Sprites.png-cf0cbe483551766e5a1b10c05f5126a1.ctex"]
 
 [params]
 

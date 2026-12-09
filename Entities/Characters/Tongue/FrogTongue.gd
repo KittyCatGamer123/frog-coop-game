@@ -10,9 +10,14 @@ var tongue_limit: int = -1
 @onready var tongue_hitbox: CollisionPolygon2D = $CollisionPolygon2D
 var alive: bool = true
 
+var sound_cooldown: float = 0.1
+
+
 func _ready() -> void:
 	tongue_of = player_frog.frog_name
 	tongue_limit = player_frog.TongueLengthLimit
+	
+	player_frog.tongue_sfx.play()
 	
 	await get_tree().create_timer(0).timeout
 	tongue_hitbox.disabled = false
@@ -95,5 +100,20 @@ func _physics_process(_delta: float) -> void:
 	player_frog.queue_redraw()
 	
 	if alive:
+		var previous_position = position
+		
 		move_and_slide()
 		tongue_movement()
+		play_step_sound(_delta, previous_position)
+
+func play_step_sound(delta: float, previous_position: Vector2) -> void:
+	sound_cooldown = maxf(0.0, sound_cooldown - delta)
+	
+	if position.is_equal_approx(previous_position):
+		return
+	
+	if sound_cooldown > 0.0:
+		return
+	
+	player_frog.tongue_sfx.play()
+	sound_cooldown = 0.1

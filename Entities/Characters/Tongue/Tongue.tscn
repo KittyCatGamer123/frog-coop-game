@@ -4,6 +4,7 @@
 
 [node name="Tongue" type="CharacterBody2D" unique_id=976596704]
 collision_layer = 6
+collision_mask = 6
 motion_mode = 1
 script = ExtResource("1_atjvm")
 

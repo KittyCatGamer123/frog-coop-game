@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ceq3yiwf3yv60"]
+
+[ext_resource type="Script" uid="uid://dbpebb4tkbo1a" path="res://Entities/LevelComponents/Collectables/Fireflies/firefly.gd" id="1_ycden"]
+[ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="2_djb8n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5i16x"]
+size = Vector2(16, 16)
+
+[node name="Firefly" type="Area2D" unique_id=1261588188]
+script = ExtResource("1_ycden")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=232303327]
+modulate = Color(0.34541008, 0.7798785, 0, 1)
+texture = ExtResource("2_djb8n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=586347687]
+shape = SubResource("RectangleShape2D_5i16x")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
