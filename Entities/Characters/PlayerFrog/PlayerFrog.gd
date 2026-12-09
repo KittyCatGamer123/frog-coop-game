@@ -59,7 +59,7 @@ func _ready() -> void:
 func set_frog(type: FrogType) -> void:
 	frog_name = type_name[type]
 	if sprite_frames:
-		sprite_frames.play(frog_name + "-template")
+		sprite_frames.play(frog_name + "_idle")
 
 func player_movement(delta: float) -> void:
 	if tongue_mode_active:
