@@ -110,6 +110,8 @@ stream_1/stream = ExtResource("21_dw617")
 
 [node name="Frog" type="CharacterBody2D" unique_id=455071652 groups=["Frog"]]
 script = ExtResource("1_rwmoa")
+JumpForce = -275.0
+TongueLengthLimit = 120
 
 [node name="SpriteFrames" type="AnimatedSprite2D" parent="." unique_id=1421146517]
 position = Vector2(2, -1)
