@@ -68,7 +68,6 @@ func player_movement(delta: float) -> void:
 	var direction: float = Input.get_axis(frog_name+"_left", frog_name+"_right")
 	if direction != 0:
 		velocity.x = move_toward(velocity.x, direction * MaxMovementSpeed, AccelerationSpeed * delta)
-		animation_frame_update(direction)
 	else:
 		velocity.x = move_toward(velocity.x, 0, DecelerationSpeed * delta)
 
@@ -89,8 +88,21 @@ func player_jump() -> void:
 	if Input.is_action_just_released(jump_id) and velocity.y < 0:
 		velocity.y *= JumpDamping
 
-func animation_frame_update(direction) -> void:
-	sprite_frames.flip_h = (direction == -1)
+func animation_frame_update() -> void:
+	if tongue_mode_active:
+		sprite_frames.play(frog_name+"_tongue")
+	else:
+		var direction: float = Input.get_axis(frog_name+"_left", frog_name+"_right")
+		if direction != 0:
+			sprite_frames.flip_h = direction <= 0
+		
+		if is_on_floor():
+			if abs(velocity.x) > 1:
+				sprite_frames.play(frog_name+"_walk")
+			else:
+				sprite_frames.play(frog_name+"_idle")
+		else:
+			sprite_frames.play(frog_name+"_midair")
 
 func _physics_process(delta: float) -> void:
 	if is_editor:
@@ -124,6 +136,7 @@ func _physics_process(delta: float) -> void:
 		water_land_sfx.play()
 	
 	player_movement(delta)
+	animation_frame_update()
 	player_jump()
 
 	if tongue_mode_active:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7o3bp5i582o5"
-path="res://.godot/imported/WaterFrog_Open.png-6341d441d55f37c9be74664a9093faa9.ctex"
+uid="uid://jdg4qaa5jf45"
+path="res://.godot/imported/FireFly_Sprites.png-8b6d3f090907363fb879de6635066f7a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Entities/Characters/PlayerFrog/WaterFrog_Open.png"
-dest_files=["res://.godot/imported/WaterFrog_Open.png-6341d441d55f37c9be74664a9093faa9.ctex"]
+source_file="res://Entities/LevelComponents/Collectables/Fireflies/FireFly_Sprites.png"
+dest_files=["res://.godot/imported/FireFly_Sprites.png-8b6d3f090907363fb879de6635066f7a.ctex"]
 
 [params]
 
