@@ -59,7 +59,7 @@ func _on_body_entered(body: Node2D) -> void:
 			for frog in get_tree().get_nodes_in_group("Frog"):
 				frog._respawn()
 			return
-		
+			
 		if body.Type != Type:
 			for frog in get_tree().get_nodes_in_group("Frog"):
 				frog._respawn()

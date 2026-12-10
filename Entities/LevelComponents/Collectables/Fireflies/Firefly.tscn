@@ -1,21 +1,72 @@
 [gd_scene format=3 uid="uid://ceq3yiwf3yv60"]
 
 [ext_resource type="Script" uid="uid://dbpebb4tkbo1a" path="res://Entities/LevelComponents/Collectables/Fireflies/firefly.gd" id="1_ycden"]
-[ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="2_djb8n"]
+[ext_resource type="Texture2D" uid="uid://b05ag8c3asa8" path="res://Entities/LevelComponents/Collectables/Fireflies/FireFly_Sprites.png" id="2_ivjar"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5i16x"]
-size = Vector2(16, 16)
+[sub_resource type="CircleShape2D" id="CircleShape2D_mww6j"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_njxki"]
+atlas = ExtResource("2_ivjar")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uu0ym"]
+atlas = ExtResource("2_ivjar")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46op2"]
+atlas = ExtResource("2_ivjar")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1uceq"]
+atlas = ExtResource("2_ivjar")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbn45"]
+atlas = ExtResource("2_ivjar")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbs4b"]
+atlas = ExtResource("2_ivjar")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_njxki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uu0ym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46op2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1uceq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbn45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bbs4b")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Firefly" type="Area2D" unique_id=1261588188 groups=["Fireflies"]]
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("1_ycden")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=232303327]
-modulate = Color(0.34541008, 0.7798785, 0, 1)
-texture = ExtResource("2_djb8n")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=586347687]
-shape = SubResource("RectangleShape2D_5i16x")
+shape = SubResource("CircleShape2D_mww6j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1690717769]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.020943869
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

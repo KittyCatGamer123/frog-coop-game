@@ -232,6 +232,9 @@ texture = ExtResource("15_j7sio")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Targets/TreeTarget" unique_id=1022499565]
 shape = SubResource("CircleShape2D_g4v7s")
 
+[node name="Firefly2" parent="." unique_id=1261645282 instance=ExtResource("9_124ar")]
+position = Vector2(304, 160)
+
 [connection signal="body_entered" from="Button/Area2D" to="Button" method="body_entered"]
 [connection signal="body_entered" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_entered"]
 [connection signal="body_exited" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_exited"]

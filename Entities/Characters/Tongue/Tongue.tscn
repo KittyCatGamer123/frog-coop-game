@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b55v232cfhw4j" path="res://Entities/Characters/Tongue/FrogTongue.gd" id="1_atjvm"]
 
-[node name="Tongue" type="CharacterBody2D" unique_id=976596704]
+[node name="Tongue" type="CharacterBody2D" unique_id=976596704 groups=["Tongue"]]
 collision_layer = 6
 collision_mask = 6
 motion_mode = 1
