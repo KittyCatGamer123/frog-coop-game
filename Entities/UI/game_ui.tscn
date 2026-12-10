@@ -7,16 +7,17 @@
 [ext_resource type="FontFile" uid="uid://bdq1rjiukyij3" path="res://Entities/UI/Fonts/PressStart2P.ttf" id="3_s2red"]
 [ext_resource type="Texture2D" uid="uid://cl6mgpv2rmgam" path="res://Entities/UI/StarBlank.png" id="4_24yvr"]
 [ext_resource type="Script" uid="uid://b167nsw2dft2e" path="res://Entities/UI/game_over.gd" id="5_i4atj"]
+[ext_resource type="Texture2D" uid="uid://dipvr1pkoa0pp" path="res://Entities/UI/PauseMenuPanel.png" id="8_08trn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vk3hd"]
 font = ExtResource("3_s2red")
 font_size = 25
-font_color = Color(0.98, 0.72487336, 0.2842, 1)
 shadow_size = 3
 shadow_color = Color(0, 0, 0, 0.59607846)
 shadow_offset = Vector2(2, 2)
 
 [node name="GameUI" type="CanvasLayer" unique_id=1912629281]
+process_mode = 3
 script = ExtResource("1_vk3hd")
 
 [node name="Interface" type="Control" parent="." unique_id=1325815272]
@@ -29,24 +30,47 @@ grow_vertical = 2
 metadata/_edit_lock_ = true
 
 [node name="TimerPanel" type="TextureRect" parent="Interface" unique_id=2147383081]
+z_index = 1
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -106.0
-offset_right = 106.0
+offset_left = 338.0
+offset_right = 574.0
 offset_bottom = 121.0
 grow_horizontal = 2
 texture = ExtResource("2_24yvr")
 expand_mode = 1
 
 [node name="Time" type="Label" parent="Interface/TimerPanel" unique_id=1202589078]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 48.0
-offset_right = 186.0
-offset_bottom = 100.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 47.0
+offset_right = -29.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "00:00"
+label_settings = SubResource("LabelSettings_vk3hd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Overtime" type="Label" parent="Interface/TimerPanel" unique_id=1953302942]
+self_modulate = Color(0.98039216, 0.7254902, 0.28235295, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 47.0
+offset_right = -181.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+"
 label_settings = SubResource("LabelSettings_vk3hd")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -208,7 +232,30 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Reset"
 
+[node name="PauseMenu" type="ColorRect" parent="Interface" unique_id=1521726011]
+process_mode = 2
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="TextureRect" type="TextureRect" parent="Interface/PauseMenu" unique_id=2146725786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_08trn")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Timer" type="Timer" parent="." unique_id=1291319509]
+process_mode = 1
 one_shot = true
 
 [connection signal="pressed" from="Interface/StarScreen/Button" to="." method="_on_next_level_button_pressed"]

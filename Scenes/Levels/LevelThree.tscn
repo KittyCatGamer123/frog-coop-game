@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cgo5w4e82vjp" path="res://Entities/LevelComponents/Targets/WaterTarget.png" id="12_2kk7f"]
 [ext_resource type="PackedScene" uid="uid://cbb6khdui7ori" path="res://Entities/LevelComponents/Collectables/Coins/Coin.tscn" id="12_a28l3"]
 [ext_resource type="Texture2D" uid="uid://3ebqvvlxysaw" path="res://Entities/LevelComponents/Targets/TreeTarget.png" id="13_2kk7f"]
+[ext_resource type="PackedScene" uid="uid://chetla44nhqhd" path="res://Scenes/Levels/Particles/rain_particles.tscn" id="14_tmoe1"]
 
 [sub_resource type="Curve2D" id="Curve2D_j4nlo"]
 _data = {
@@ -38,6 +39,29 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 1.9959106, 91, 0, 0, 0, 0, 1.9959106, -9, 0, 0, 0, 0, 1.9959106, 91)
 }
 point_count = 3
+
+[sub_resource type="Curve" id="Curve_568p4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.048387095, 1), 0.0, 0.0, 0, 0, Vector2(0.39784947, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_kpw33"]
+curve = SubResource("Curve_568p4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5n3g1"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(400, 25, 1)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+gravity = Vector3(25, 170, 0)
+scale_min = 4.0
+scale_max = 7.0
+color = Color(0, 1, 0.95000005, 0.40392157)
+alpha_curve = SubResource("CurveTexture_kpw33")
+turbulence_enabled = true
+turbulence_influence_min = 0.010000001
+turbulence_influence_max = 0.010000001
 
 [node name="LevelThree" type="Node2D" unique_id=433870571 node_paths=PackedStringArray("NodesDisabledOnStart")]
 scale = Vector2(1.002036, 1)
@@ -287,3 +311,8 @@ texture = ExtResource("12_2kk7f")
 [node name="TreeTarget" type="Sprite2D" parent="." unique_id=925705673]
 position = Vector2(47.90247, 270)
 texture = ExtResource("13_2kk7f")
+
+[node name="RainParticles" parent="." unique_id=1964852699 instance=ExtResource("14_tmoe1")]
+position = Vector2(343.30103, 208)
+amount = 70
+process_material = SubResource("ParticleProcessMaterial_5n3g1")
