@@ -12,7 +12,7 @@ class_name GameUI
 @onready var timer_display: Label = $Interface/TimerPanel/Time
 @onready var timer_overtime_icon: Label = $Interface/TimerPanel/Overtime
 
-@onready var star_screen: ColorRect = $Interface/StarScreen
+@onready var star_screen: TextureRect = $Interface/StarScreen
 @onready var gameOver_screen: ColorRect = $Interface/GameOver
 
 @onready var pause_menu: ColorRect = $Interface/PauseMenu
@@ -83,6 +83,7 @@ func finishLevel() -> void:
 	Global.levelTime = game_scene.level_timer + overtime_passed
 	game_timer.paused = true
 	star_screen.showStars()
+	timer_panel.visible = false
 	
 
 func update_timer_display() -> void:

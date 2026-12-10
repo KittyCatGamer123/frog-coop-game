@@ -141,16 +141,21 @@ position = Vector2(16, 10)
 position = Vector2(16, 10)
 
 [node name="TreeFrog" parent="." unique_id=455071652 instance=ExtResource("2_a5apg")]
+z_index = 0
 position = Vector2(-312, 196)
 JumpForce = 275.0
 
 [node name="WaterFrog" parent="." unique_id=2002225906 instance=ExtResource("2_a5apg")]
+z_index = 0
 position = Vector2(312, 196)
 Type = 1
 JumpForce = 275.0
 
 [node name="Posion" parent="." unique_id=802626208 instance=ExtResource("3_gcdjp")]
 position = Vector2(-192, 196)
+
+[node name="Polygon2D" parent="Posion" index="1" unique_id=1742014653]
+color = Color(0.4862745, 0.23529412, 0.88235295, 1)
 
 [node name="GPUParticles2D" parent="Posion" index="2" unique_id=627355419]
 process_material = SubResource("ParticleProcessMaterial_5um5a")
@@ -163,7 +168,7 @@ Type = 1
 polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35, 0, 39, 0, 42, 1, 45, 2, 48, 0, 48, 160, 0, 160, 0, 0)
 
 [node name="Polygon2D" parent="Water" index="1" unique_id=1742014653]
-color = Color(0.30588236, 0.56078434, 0.6, 0.6666667)
+color = Color(0.30588236, 0.56078434, 0.6, 1)
 polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35, 0, 39, 0, 42, 1, 45, 2, 48, 0, 48, 160, 0, 160, 0, 0)
 
 [node name="GPUParticles2D" parent="Water" index="2" unique_id=627355419]

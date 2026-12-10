@@ -7,7 +7,10 @@
 [ext_resource type="FontFile" uid="uid://bdq1rjiukyij3" path="res://Entities/UI/Fonts/PressStart2P.ttf" id="3_s2red"]
 [ext_resource type="Texture2D" uid="uid://cl6mgpv2rmgam" path="res://Entities/UI/StarBlank.png" id="4_24yvr"]
 [ext_resource type="Script" uid="uid://b167nsw2dft2e" path="res://Entities/UI/game_over.gd" id="5_i4atj"]
+[ext_resource type="FontFile" uid="uid://batprrehwnshi" path="res://Entities/UI/Fonts/Minecraft.ttf" id="7_kgakc"]
+[ext_resource type="Texture2D" uid="uid://cgq5r0ix2imv6" path="res://Entities/UI/StartButton.png" id="7_nhr0q"]
 [ext_resource type="Texture2D" uid="uid://dipvr1pkoa0pp" path="res://Entities/UI/PauseMenuPanel.png" id="8_08trn"]
+[ext_resource type="Texture2D" uid="uid://bg5rbylbwct2n" path="res://Entities/UI/StartButton_Pressed.png" id="8_r8kxn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vk3hd"]
 font = ExtResource("3_s2red")
@@ -15,6 +18,9 @@ font_size = 25
 shadow_size = 3
 shadow_color = Color(0, 0, 0, 0.59607846)
 shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xr5n0"]
+font = ExtResource("7_kgakc")
 
 [node name="GameUI" type="CanvasLayer" unique_id=1912629281]
 process_mode = 3
@@ -75,7 +81,7 @@ label_settings = SubResource("LabelSettings_vk3hd")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StarScreen" type="ColorRect" parent="Interface" unique_id=1308613960]
+[node name="StarScreen" type="TextureRect" parent="Interface" unique_id=1070657126]
 process_mode = 2
 visible = false
 z_index = 2
@@ -85,13 +91,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -400.0
-offset_top = -250.0
-offset_right = 400.0
-offset_bottom = 250.0
+offset_left = -356.52234
+offset_top = -314.0
+offset_right = 356.52234
+offset_bottom = 239.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.39215687)
+texture = ExtResource("2_24yvr")
+expand_mode = 1
+stretch_mode = 5
 script = ExtResource("2_41an5")
 starFill = ExtResource("3_i4atj")
 starBlank = ExtResource("4_24yvr")
@@ -102,9 +110,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -148.0
-offset_top = 50.0
+offset_top = 237.5
 offset_right = 148.0
-offset_bottom = 146.0
+offset_bottom = 333.5
 grow_horizontal = 2
 
 [node name="Star1" type="VBoxContainer" parent="Interface/StarScreen/HBoxContainer" unique_id=1291830174]
@@ -136,20 +144,22 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Button" type="Button" parent="Interface/StarScreen" unique_id=2015120470]
+[node name="Button" type="TextureButton" parent="Interface/StarScreen" unique_id=1072641338]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -100.0
-offset_right = 100.0
-offset_bottom = -50.0
+offset_left = -60.99997
+offset_top = 0.5
+offset_right = 54.2778
+offset_bottom = 83.5
 grow_horizontal = 2
 grow_vertical = 0
-text = "Test"
+texture_normal = ExtResource("7_nhr0q")
+texture_pressed = ExtResource("8_r8kxn")
+stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Interface/StarScreen" unique_id=368382972]
 layout_mode = 1
@@ -159,9 +169,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -200.0
-offset_top = -20.0
+offset_top = 69.5
 offset_right = 200.0
-offset_bottom = 80.0
+offset_bottom = 169.5
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
@@ -173,6 +183,7 @@ alignment = 1
 [node name="Time" type="Label" parent="Interface/StarScreen/VBoxContainer/Stat" unique_id=254752092]
 layout_mode = 2
 text = "THIS IS A TEST"
+label_settings = SubResource("LabelSettings_xr5n0")
 
 [node name="Stat4" type="HBoxContainer" parent="Interface/StarScreen/VBoxContainer" unique_id=1176872234]
 layout_mode = 2
@@ -181,6 +192,7 @@ alignment = 1
 [node name="TimeToBeat" type="Label" parent="Interface/StarScreen/VBoxContainer/Stat4" unique_id=540270343]
 layout_mode = 2
 text = "THIS IS A TEST"
+label_settings = SubResource("LabelSettings_xr5n0")
 
 [node name="Stat2" type="HBoxContainer" parent="Interface/StarScreen/VBoxContainer" unique_id=1425768669]
 layout_mode = 2
@@ -189,6 +201,7 @@ alignment = 1
 [node name="Fireflies" type="Label" parent="Interface/StarScreen/VBoxContainer/Stat2" unique_id=1208421072]
 layout_mode = 2
 text = "THIS IS A TEST"
+label_settings = SubResource("LabelSettings_xr5n0")
 
 [node name="Stat3" type="HBoxContainer" parent="Interface/StarScreen/VBoxContainer" unique_id=347363887]
 layout_mode = 2
@@ -197,6 +210,17 @@ alignment = 1
 [node name="Coins" type="Label" parent="Interface/StarScreen/VBoxContainer/Stat3" unique_id=17506578]
 layout_mode = 2
 text = "THIS IS A TEST"
+label_settings = SubResource("LabelSettings_xr5n0")
+
+[node name="ColorRect" type="ColorRect" parent="Interface/StarScreen" unique_id=1688229099]
+z_index = -1
+layout_mode = 0
+offset_left = 77.52234
+offset_top = 207.0
+offset_right = 117.52234
+offset_bottom = 247.0
+scale = Vector2(14.204332, 6.739842)
+color = Color(0, 0, 0, 0.78431374)
 
 [node name="GameOver" type="ColorRect" parent="Interface" unique_id=1723118612]
 process_mode = 2

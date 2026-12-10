@@ -1,4 +1,4 @@
-extends ColorRect
+extends TextureRect
 
 @export var starFill: Texture2D
 @export var starBlank: Texture2D

@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://cgo5w4e82vjp" path="res://Entities/LevelComponents/Targets/WaterTarget.png" id="12_v2hcf"]
 [ext_resource type="Texture2D" uid="uid://3ebqvvlxysaw" path="res://Entities/LevelComponents/Targets/TreeTarget.png" id="13_6ts71"]
 [ext_resource type="PackedScene" uid="uid://chetla44nhqhd" path="res://Scenes/Levels/Particles/rain_particles.tscn" id="15_rqake"]
+[ext_resource type="Script" uid="uid://dwerypyebxjqw" path="res://Entities/LevelComponents/Targets/targetChecker.gd" id="16_s1fvg"]
+[ext_resource type="Script" uid="uid://buin2jkltvxl1" path="res://Entities/LevelComponents/Targets/target.gd" id="17_0r51q"]
 
 [sub_resource type="Curve2D" id="Curve2D_k2lt2"]
 _data = {
@@ -29,7 +31,7 @@ point_count = 4
 [sub_resource type="CurveTexture" id="CurveTexture_kpw33"]
 curve = SubResource("Curve_568p4")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rqake"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dweqo"]
 resource_local_to_scene = true
 particle_flag_disable_z = true
 emission_shape = 3
@@ -54,6 +56,9 @@ gradient = SubResource("Gradient_rqake")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 8.0
 
 [node name="LevelTwo" type="Node2D" unique_id=1344127456 node_paths=PackedStringArray("NodesDisabledOnStart")]
 scale = Vector2(1, 0.9989195)
@@ -359,7 +364,7 @@ texture = ExtResource("13_6ts71")
 [node name="RainParticles" parent="PostProcessing" unique_id=1964852699 instance=ExtResource("15_rqake")]
 position = Vector2(360, 199.7839)
 scale = Vector2(1, 0.9989195)
-process_material = SubResource("ParticleProcessMaterial_rqake")
+process_material = SubResource("ParticleProcessMaterial_dweqo")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="PostProcessing" unique_id=754533408]
 scale = Vector2(1, 0.9989195)
@@ -427,3 +432,37 @@ rotation = -0.19178382
 scale = Vector2(1.078083, 8.187283)
 skew = -0.00040507317
 texture = SubResource("GradientTexture2D_1ay4j")
+
+[node name="Targets" type="Node2D" parent="." unique_id=2003471227 node_paths=PackedStringArray("targets")]
+position = Vector2(471, 270.29205)
+script = ExtResource("16_s1fvg")
+targets = [NodePath("WaterTarget"), NodePath("TreeTarget")]
+
+[node name="WaterTarget" type="Area2D" parent="Targets" unique_id=1653708953]
+position = Vector2(160, 1.0010817)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("17_0r51q")
+
+[node name="Sprite2D" type="Sprite2D" parent="Targets/WaterTarget" unique_id=1057573171]
+texture = ExtResource("12_v2hcf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Targets/WaterTarget" unique_id=1323825503]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="TreeTarget" type="Area2D" parent="Targets" unique_id=1548874126]
+position = Vector2(-8, 0)
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("17_0r51q")
+
+[node name="Sprite2D" type="Sprite2D" parent="Targets/TreeTarget" unique_id=2107067132]
+texture = ExtResource("13_6ts71")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Targets/TreeTarget" unique_id=1022499565]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[connection signal="body_entered" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_entered"]
+[connection signal="body_exited" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_exited"]
+[connection signal="body_entered" from="Targets/TreeTarget" to="Targets/TreeTarget" method="_on_body_entered"]
+[connection signal="body_exited" from="Targets/TreeTarget" to="Targets/TreeTarget" method="_on_body_exited"]
