@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b55v232cfhw4j" path="res://Entities/Characters/Tongue/FrogTongue.gd" id="1_atjvm"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_atjvm"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rqake"]
+light_mode = 1
+
 [node name="Tongue" type="CharacterBody2D" unique_id=976596704 groups=["Tongue"]]
 collision_layer = 6
 collision_mask = 6
@@ -9,10 +15,13 @@ motion_mode = 1
 script = ExtResource("1_atjvm")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=16027292]
+z_index = 1
+material = SubResource("CanvasItemMaterial_atjvm")
 width = 2.5
 default_color = Color(1, 0.4509804, 0.4509804, 1)
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=685970146]
+material = SubResource("CanvasItemMaterial_rqake")
 color = Color(1, 0.45, 0.45, 1)
 polygon = PackedVector2Array(0, -3, 3, 0, 0, 3, -3, 0)
 

@@ -6,6 +6,19 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_mww6j"]
 radius = 6.0
 
+[sub_resource type="Gradient" id="Gradient_ivjar"]
+offsets = PackedFloat32Array(0, 0.7108434)
+colors = PackedColorArray(1, 0.976, 0.27999997, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1ay4j"]
+gradient = SubResource("Gradient_ivjar")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ivjar"]
+light_mode = 1
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_njxki"]
 atlas = ExtResource("2_ivjar")
 region = Rect2(0, 0, 16, 16)
@@ -64,7 +77,12 @@ script = ExtResource("1_ycden")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=586347687]
 shape = SubResource("CircleShape2D_mww6j")
 
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1139531524]
+energy = 3.0
+texture = SubResource("GradientTexture2D_1ay4j")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1690717769]
+material = SubResource("CanvasItemMaterial_ivjar")
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame_progress = 0.020943869

@@ -47,7 +47,7 @@ point_count = 4
 [sub_resource type="CurveTexture" id="CurveTexture_kpw33"]
 curve = SubResource("Curve_568p4")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5n3g1"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tmoe1"]
 resource_local_to_scene = true
 particle_flag_disable_z = true
 emission_shape = 3
@@ -62,6 +62,39 @@ alpha_curve = SubResource("CurveTexture_kpw33")
 turbulence_enabled = true
 turbulence_influence_min = 0.010000001
 turbulence_influence_max = 0.010000001
+
+[sub_resource type="Curve" id="Curve_tmoe1"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.048387095, 1), 0.0, 0.0, 0, 0, Vector2(0.39784947, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_5n3g1"]
+curve = SubResource("Curve_tmoe1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5n3g1"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(400, 25, 1)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+gravity = Vector3(25, 180, 0)
+scale_min = 4.0
+scale_max = 7.0
+color = Color(0, 1, 0.95000005, 0.40392157)
+alpha_curve = SubResource("CurveTexture_5n3g1")
+turbulence_enabled = true
+turbulence_influence_min = 0.010000001
+turbulence_influence_max = 0.010000001
+
+[sub_resource type="Gradient" id="Gradient_rqake"]
+offsets = PackedFloat32Array(0.018072288, 0.6987952)
+colors = PackedColorArray(0.6, 1, 0.65333337, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dbg5d"]
+gradient = SubResource("Gradient_rqake")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 1)
 
 [node name="LevelThree" type="Node2D" unique_id=433870571 node_paths=PackedStringArray("NodesDisabledOnStart")]
 scale = Vector2(1.002036, 1)
@@ -203,7 +236,6 @@ Type = 1
 [node name="LevelLiquid" parent="Death" unique_id=1529568423 instance=ExtResource("8_dbg5d")]
 position = Vector2(1, 678.00006)
 scale = Vector2(7.120001, 1.1999952)
-Type = 2
 
 [node name="MovingPlatform" parent="." unique_id=146062073 instance=ExtResource("6_5n3g1")]
 position = Vector2(460, 668)
@@ -315,4 +347,78 @@ texture = ExtResource("13_2kk7f")
 [node name="RainParticles" parent="." unique_id=1964852699 instance=ExtResource("14_tmoe1")]
 position = Vector2(343.30103, 208)
 amount = 70
+process_material = SubResource("ParticleProcessMaterial_tmoe1")
+
+[node name="PostProcessing" type="Node" parent="." unique_id=23813364]
+
+[node name="RainParticles" parent="PostProcessing" unique_id=2135294937 instance=ExtResource("14_tmoe1")]
+position = Vector2(360, 199.7839)
+scale = Vector2(1, 0.9989195)
 process_material = SubResource("ParticleProcessMaterial_5n3g1")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="PostProcessing" unique_id=1920451752]
+scale = Vector2(1, 0.9989195)
+color = Color(0.62633836, 0.9276353, 0.631781, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="PostProcessing" unique_id=247631435]
+position = Vector2(554.9774, 458.99686)
+rotation = 0.24409248
+scale = Vector2(1.0780572, 8.187479)
+skew = 0.00050747395
+texture = SubResource("GradientTexture2D_dbg5d")
+
+[node name="PointLight2D2" type="PointLight2D" parent="PostProcessing" unique_id=612090579]
+position = Vector2(602.9962, 465.99924)
+rotation = 0.05230341
+scale = Vector2(1.0781221, 8.186984)
+skew = 0.00011301041
+texture = SubResource("GradientTexture2D_dbg5d")
+
+[node name="PointLight2D3" type="PointLight2D" parent="PostProcessing" unique_id=1664503648]
+position = Vector2(670.00793, 473.00342)
+rotation = -0.19178382
+scale = Vector2(1.078083, 8.187283)
+skew = -0.00040507317
+texture = SubResource("GradientTexture2D_dbg5d")
+
+[node name="PointLight2D4" type="PointLight2D" parent="PostProcessing" unique_id=409450417]
+position = Vector2(330.97745, 442.99686)
+rotation = 0.24409248
+scale = Vector2(1.0780572, 8.187479)
+skew = 0.00050747395
+texture = SubResource("GradientTexture2D_dbg5d")
+
+[node name="PointLight2D5" type="PointLight2D" parent="PostProcessing" unique_id=789936607]
+position = Vector2(378.99625, 449.99924)
+rotation = 0.05230341
+scale = Vector2(1.0781221, 8.186984)
+skew = 0.00011301041
+texture = SubResource("GradientTexture2D_dbg5d")
+
+[node name="PointLight2D6" type="PointLight2D" parent="PostProcessing" unique_id=1893595122]
+position = Vector2(446.00797, 457.00342)
+rotation = -0.19178382
+scale = Vector2(1.078083, 8.187283)
+skew = -0.00040507317
+texture = SubResource("GradientTexture2D_dbg5d")
+
+[node name="PointLight2D7" type="PointLight2D" parent="PostProcessing" unique_id=684427966]
+position = Vector2(66.97745, 474.99686)
+rotation = 0.24409248
+scale = Vector2(1.0780572, 8.187479)
+skew = 0.00050747395
+texture = SubResource("GradientTexture2D_dbg5d")
+
+[node name="PointLight2D8" type="PointLight2D" parent="PostProcessing" unique_id=54847599]
+position = Vector2(114.99625, 481.99924)
+rotation = 0.05230341
+scale = Vector2(1.0781221, 8.186984)
+skew = 0.00011301041
+texture = SubResource("GradientTexture2D_dbg5d")
+
+[node name="PointLight2D9" type="PointLight2D" parent="PostProcessing" unique_id=1916804798]
+position = Vector2(182.008, 489.00342)
+rotation = -0.19178382
+scale = Vector2(1.078083, 8.187283)
+skew = -0.00040507317
+texture = SubResource("GradientTexture2D_dbg5d")

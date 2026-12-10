@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d287svme356tx"]
 
 [ext_resource type="Script" uid="uid://djqu1pkxgeluk" path="res://Entities/LevelComponents/Liquid/LevelLiquid.gd" id="1_wj0vd"]
+[ext_resource type="Texture2D" uid="uid://dbqqe6sjs1nla" path="res://Entities/particle.png" id="2_b03pj"]
 
 [sub_resource type="Curve" id="Curve_wj0vd"]
 _data = [Vector2(1e-05, 0), 0.0, 0.0, 0, 0, Vector2(0.1418919, 1), 0.0, 0.0, 0, 0, Vector2(0.81081086, 0.79775286), -1.187801, -1.187801, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0]
@@ -22,6 +23,64 @@ gravity = Vector3(0, -9.6, 0)
 scale_min = 0.3848232
 scale_max = 0.3848232
 scale_curve = SubResource("CurveTexture_wj0vd")
+color = Color(0, 1.6169198, 1.8247963, 1)
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
+
+[sub_resource type="Gradient" id="Gradient_wj0vd"]
+colors = PackedColorArray(0.5666666, 0, 1, 1, 0.05, 0.05, 0.05, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1ay4j"]
+gradient = SubResource("Gradient_wj0vd")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Curve" id="Curve_b03pj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3581081, 0.8089888), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_sgdf5"]
+curve = SubResource("Curve_b03pj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e1kjl"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(21, 21, 1)
+angle_min = -360.0
+angle_max = 360.00003
+angular_velocity_min = -50.000015
+angular_velocity_max = 49.99998
+gravity = Vector3(0, -2, 0)
+scale_max = 2.0
+color = Color(0.6499996, 0, 1, 0.78431374)
+alpha_curve = SubResource("CurveTexture_sgdf5")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.049999975
+
+[sub_resource type="Curve" id="Curve_sgdf5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3581081, 0.8089888), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_b03pj"]
+curve = SubResource("Curve_sgdf5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b03pj"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(21, 19, 1)
+angle_min = -360.0
+angle_max = 360.00003
+angular_velocity_min = -50.000015
+angular_velocity_max = 49.99998
+gravity = Vector3(0, 5, 0)
+scale_max = 2.0
+color = Color(1, 0, 0.6666665, 0.78431374)
+alpha_curve = SubResource("CurveTexture_b03pj")
+hue_variation_min = -0.050000023
+hue_variation_max = -2.2351742e-08
 
 [node name="LevelLiquid" type="Area2D" unique_id=802626208]
 script = ExtResource("1_wj0vd")
@@ -31,13 +90,38 @@ visible = false
 polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35, 0, 39, 0, 42, 1, 45, 2, 49, 0, 52, -1, 56, 0, 59, 2, 62, 2, 65, 0, 67, 0, 71, 0, 75, 1, 78, 2, 83, 1, 86, -1, 90, -1, 92, 1, 96, 1, 98, -1, 101, -1, 104, 1, 108, 2, 109, -1, 112, -1, 112, 28, 0, 28, 0, 0)
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1742014653]
-color = Color(0.39607844, 0.6, 0.30588236, 0.6666667)
+self_modulate = Color(1, 1, 1, 0.26666668)
+z_index = 2
+color = Color(0.4862745, 0.23529412, 0.88235295, 1)
 polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35, 0, 39, 0, 42, 1, 45, 2, 49, 0, 52, -1, 56, 0, 59, 2, 62, 2, 65, 0, 67, 0, 71, 0, 75, 1, 78, 2, 83, 1, 86, -1, 90, -1, 92, 1, 96, 1, 98, -1, 101, -1, 104, 1, 108, 2, 109, -1, 112, -1, 112, 28, 0, 28, 0, 0)
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=627355419]
+[node name="Bubbles" type="GPUParticles2D" parent="." unique_id=627355419]
+visible = false
 position = Vector2(56, 20.25)
 emitting = false
-amount = 6
+amount = 10
 process_material = SubResource("ParticleProcessMaterial_1ay4j")
+
+[node name="PosionLight" type="PointLight2D" parent="." unique_id=1812206010]
+position = Vector2(56, 12.000001)
+scale = Vector2(1.75, 0.5)
+energy = 2.5
+blend_mode = 2
+texture = SubResource("GradientTexture2D_1ay4j")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="PosionLight" unique_id=1406697407]
+amount = 10
+texture = ExtResource("2_b03pj")
+lifetime = 3.0
+preprocess = 4.0
+process_material = SubResource("ParticleProcessMaterial_e1kjl")
+
+[node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=79028362]
+position = Vector2(56, 12)
+amount = 10
+texture = ExtResource("2_b03pj")
+lifetime = 3.0
+preprocess = 4.0
+process_material = SubResource("ParticleProcessMaterial_b03pj")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

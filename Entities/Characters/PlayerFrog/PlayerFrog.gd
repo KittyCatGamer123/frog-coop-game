@@ -25,6 +25,8 @@ var tongue_scene = load("res://Entities/Characters/Tongue/Tongue.tscn")
 @onready var water_land_sfx: AudioStreamPlayer2D = $SFX/WaterLandSFX
 @onready var water_jump_sfx: AudioStreamPlayer2D = $SFX/WaterJumpSFX
 
+@onready var land_effect: GPUParticles2D = $LandParticle
+
 var step_cooldown: float = 0.0
 
 @export var Type := FrogType.TREE:
@@ -153,6 +155,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if not was_on_floor and is_on_floor() and not in_water:
+		land_effect.restart()
+		land_effect.emitting = true
 		land_sfx.play()
 	
 	play_step_sound(delta)

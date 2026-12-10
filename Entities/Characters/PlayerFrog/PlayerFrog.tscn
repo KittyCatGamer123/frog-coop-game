@@ -21,6 +21,20 @@
 [ext_resource type="AudioStream" uid="uid://bg6jmdqxjv3sg" path="res://Audio/SFX/Frog/WaterLand/WaterLand2.wav" id="19_552oq"]
 [ext_resource type="AudioStream" uid="uid://06gc08gtnqbk" path="res://Audio/SFX/Frog/WaterJump/WaterJump1.wav" id="20_6gy7t"]
 [ext_resource type="AudioStream" uid="uid://n64f0thv5wrg" path="res://Audio/SFX/Frog/WaterJump/WaterJump2.wav" id="21_dw617"]
+[ext_resource type="Texture2D" uid="uid://dbqqe6sjs1nla" path="res://Entities/particle.png" id="22_dw617"]
+
+[sub_resource type="Gradient" id="Gradient_6gy7t"]
+offsets = PackedFloat32Array(0, 0.7108434)
+colors = PackedColorArray(0.712, 1, 0.68, 1, 0.68, 0.72800004, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1ay4j"]
+gradient = SubResource("Gradient_6gy7t")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6gy7t"]
+light_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dw617"]
 atlas = ExtResource("2_dw617")
@@ -245,19 +259,49 @@ streams_count = 2
 stream_0/stream = ExtResource("20_6gy7t")
 stream_1/stream = ExtResource("21_dw617")
 
+[sub_resource type="Curve" id="Curve_dw617"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dw617"]
+curve = SubResource("Curve_dw617")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6gy7t"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(7, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 65.0
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+gravity = Vector3(0, 90, 0)
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_dw617")
+color = Color(0.74, 0.59089, 0.51060003, 1)
+
 [node name="Frog" type="CharacterBody2D" unique_id=455071652 groups=["Frog"]]
+z_index = 1
 script = ExtResource("1_rwmoa")
 JumpForce = -275.0
 
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1766526758]
+position = Vector2(2, -1)
+scale = Vector2(1.4375, 1.4375)
+energy = 2.0
+blend_mode = 2
+texture = SubResource("GradientTexture2D_1ay4j")
+
 [node name="SpriteFrames" type="AnimatedSprite2D" parent="." unique_id=1421146517]
-position = Vector2(2, -3.25)
+material = SubResource("CanvasItemMaterial_6gy7t")
+position = Vector2(1.9999998, -3.25)
 scale = Vector2(1.022, 1)
 sprite_frames = SubResource("SpriteFrames_rwmoa")
 animation = &"tree_idle"
-frame_progress = 0.7599636
+frame_progress = 0.796253
 flip_h = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=497265433]
+visible = false
 position = Vector2(2, 1)
 shape = SubResource("RectangleShape2D_uh2m6")
 
@@ -293,6 +337,7 @@ position = Vector2(-5, -7)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HeadStaticBody" unique_id=668007514]
+visible = false
 position = Vector2(7, 0)
 shape = SubResource("RectangleShape2D_1ay4j")
 
@@ -322,3 +367,12 @@ volume_db = -18.467
 [node name="WaterJumpSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1347516651]
 stream = SubResource("AudioStreamRandomizer_6gy7t")
 volume_db = -16.523
+
+[node name="LandParticle" type="GPUParticles2D" parent="." unique_id=219342310]
+position = Vector2(1, 9)
+emitting = false
+amount = 4
+texture = ExtResource("22_dw617")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_6gy7t")
