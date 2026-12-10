@@ -3,13 +3,17 @@
 [ext_resource type="Script" uid="uid://kw31jbveb5c3" path="res://Scenes/TestingScene/LevelScene.gd" id="1_v1doc"]
 [ext_resource type="TileSet" uid="uid://b660dkg26kvyd" path="res://Entities/LevelComponents/LevelTilemap/LevelTileset.tres" id="2_d8b5e"]
 [ext_resource type="PackedScene" uid="uid://ct247nsgcyspb" path="res://Entities/LevelComponents/Button/Button.tscn" id="3_hxxv3"]
+[ext_resource type="PackedScene" uid="uid://b7pb34sqitv5k" path="res://Scenes/Levels/LevelTwo.tscn" id="4_cgrxd"]
 [ext_resource type="PackedScene" uid="uid://gpx2pwp5u0ig" path="res://Entities/Characters/PlayerFrog/PlayerFrog.tscn" id="4_dwuhe"]
 [ext_resource type="PackedScene" uid="uid://d287svme356tx" path="res://Entities/LevelComponents/Liquid/LevelLiquid.tscn" id="5_cgrxd"]
-[ext_resource type="Texture2D" uid="uid://bma0kgwuqamnk" path="res://icon.svg" id="6_5ti6n"]
 [ext_resource type="PackedScene" uid="uid://brx5a7glscm73" path="res://Entities/UI/game_ui.tscn" id="7_img5f"]
 [ext_resource type="PackedScene" uid="uid://dsyfbxxlsce7g" path="res://Entities/LevelComponents/MovingPlatforms/MovingPlatform.tscn" id="8_snyih"]
 [ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="9_5u054"]
 [ext_resource type="PackedScene" uid="uid://dghl28m6vyfbo" path="res://Entities/LevelComponents/Lever/Lever.tscn" id="10_3xhpq"]
+[ext_resource type="PackedScene" uid="uid://ceq3yiwf3yv60" path="res://Entities/LevelComponents/Collectables/Fireflies/Firefly.tscn" id="11_d8b5e"]
+[ext_resource type="PackedScene" uid="uid://cbb6khdui7ori" path="res://Entities/LevelComponents/Collectables/Coins/Coin.tscn" id="12_hxxv3"]
+[ext_resource type="Texture2D" uid="uid://cgo5w4e82vjp" path="res://Entities/LevelComponents/Targets/WaterTarget.png" id="13_dwuhe"]
+[ext_resource type="Texture2D" uid="uid://3ebqvvlxysaw" path="res://Entities/LevelComponents/Targets/TreeTarget.png" id="14_cgrxd"]
 
 [sub_resource type="Curve2D" id="Curve2D_65xyd"]
 _data = {
@@ -59,6 +63,7 @@ tile_set = ExtResource("2_d8b5e")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=104227738]
 
 [node name="GameUI" parent="." unique_id=1912629281 instance=ExtResource("7_img5f")]
+nextLevel = ExtResource("4_cgrxd")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=919874805]
 position = Vector2(400, 479)
@@ -72,16 +77,6 @@ JumpForce = 275.0
 position = Vector2(305, 663)
 Type = 1
 JumpForce = 275.0
-
-[node name="WaterTarget" type="Sprite2D" parent="." unique_id=1091817613]
-position = Vector2(385.00003, 270.00003)
-scale = Vector2(0.18750012, 0.18749999)
-texture = ExtResource("6_5ti6n")
-
-[node name="TreeTarget" type="Sprite2D" parent="." unique_id=647752460]
-position = Vector2(481, 267.00003)
-scale = Vector2(0.18750012, 0.18749999)
-texture = ExtResource("6_5ti6n")
 
 [node name="MovingPlatform" parent="." unique_id=146062073 instance=ExtResource("8_snyih")]
 position = Vector2(647, 417)
@@ -159,3 +154,82 @@ position = Vector2(558, 255)
 physics_material_override = SubResource("PhysicsMaterial_356um")
 LeverOrientation = 2
 ToggleList = [NodePath("../../TileMap- Toggle5")]
+
+[node name="Collectbles" type="Node" parent="." unique_id=2097361586]
+
+[node name="Firefly2" parent="Collectbles" unique_id=1261588188 instance=ExtResource("11_d8b5e")]
+position = Vector2(190, 544)
+
+[node name="Firefly" parent="Collectbles" unique_id=1452967722 instance=ExtResource("11_d8b5e")]
+position = Vector2(475, 466)
+
+[node name="Firefly3" parent="Collectbles" unique_id=881240744 instance=ExtResource("11_d8b5e")]
+position = Vector2(449, 350)
+
+[node name="Coin" parent="." unique_id=1121543404 instance=ExtResource("12_hxxv3")]
+position = Vector2(71, 601)
+
+[node name="Coin2" parent="." unique_id=406529561 instance=ExtResource("12_hxxv3")]
+position = Vector2(160, 632)
+
+[node name="Coin3" parent="." unique_id=1004066450 instance=ExtResource("12_hxxv3")]
+position = Vector2(224, 632)
+
+[node name="Coin4" parent="." unique_id=360602645 instance=ExtResource("12_hxxv3")]
+position = Vector2(40, 425)
+
+[node name="Coin5" parent="." unique_id=1892656685 instance=ExtResource("12_hxxv3")]
+position = Vector2(12, 362)
+
+[node name="Coin6" parent="." unique_id=894603010 instance=ExtResource("12_hxxv3")]
+position = Vector2(220, 315)
+
+[node name="Coin7" parent="." unique_id=559786280 instance=ExtResource("12_hxxv3")]
+position = Vector2(170, 498)
+
+[node name="Coin8" parent="." unique_id=1476747585 instance=ExtResource("12_hxxv3")]
+position = Vector2(237, 518)
+
+[node name="Coin9" parent="." unique_id=1474740385 instance=ExtResource("12_hxxv3")]
+position = Vector2(433, 503)
+
+[node name="Coin10" parent="." unique_id=1292006271 instance=ExtResource("12_hxxv3")]
+position = Vector2(529, 489)
+
+[node name="Coin11" parent="." unique_id=1217615188 instance=ExtResource("12_hxxv3")]
+position = Vector2(427, 644)
+
+[node name="Coin12" parent="." unique_id=1998941153 instance=ExtResource("12_hxxv3")]
+position = Vector2(639, 614)
+
+[node name="Coin13" parent="." unique_id=1708535682 instance=ExtResource("12_hxxv3")]
+position = Vector2(647, 679)
+
+[node name="Coin14" parent="." unique_id=1554762369 instance=ExtResource("12_hxxv3")]
+position = Vector2(743, 680)
+
+[node name="Coin15" parent="." unique_id=20345125 instance=ExtResource("12_hxxv3")]
+position = Vector2(758, 602)
+
+[node name="Coin16" parent="." unique_id=219186222 instance=ExtResource("12_hxxv3")]
+position = Vector2(716, 543)
+
+[node name="Coin17" parent="." unique_id=963449368 instance=ExtResource("12_hxxv3")]
+position = Vector2(725, 332)
+
+[node name="Coin18" parent="." unique_id=769782721 instance=ExtResource("12_hxxv3")]
+position = Vector2(652, 304)
+
+[node name="Coin19" parent="." unique_id=1015995030 instance=ExtResource("12_hxxv3")]
+position = Vector2(576, 335)
+
+[node name="Coin20" parent="." unique_id=646785548 instance=ExtResource("12_hxxv3")]
+position = Vector2(385, 360)
+
+[node name="WaterTarget" type="Sprite2D" parent="." unique_id=1123538978]
+position = Vector2(383, 270)
+texture = ExtResource("13_dwuhe")
+
+[node name="TreeTarget" type="Sprite2D" parent="." unique_id=1272522153]
+position = Vector2(479, 270)
+texture = ExtResource("14_cgrxd")
