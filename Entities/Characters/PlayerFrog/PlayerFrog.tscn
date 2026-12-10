@@ -254,7 +254,7 @@ position = Vector2(2, -3.25)
 scale = Vector2(1.022, 1)
 sprite_frames = SubResource("SpriteFrames_rwmoa")
 animation = &"tree_idle"
-frame_progress = 0.16111612
+frame_progress = 0.7599636
 flip_h = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=497265433]

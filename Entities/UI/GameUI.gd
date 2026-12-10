@@ -7,7 +7,7 @@ class_name GameUI
 
 @onready var game_scene: Level = get_tree().current_scene
 @onready var game_timer: Timer = $Timer
-@onready var timer_display: Label = $Interface/TimerPanel/VBoxContainer/Time
+@onready var timer_display: Label = $Interface/TimerPanel/Time
 @onready var star_screen: ColorRect = $Interface/StarScreen
 @onready var gameOver_screen: ColorRect = $Interface/GameOver
 

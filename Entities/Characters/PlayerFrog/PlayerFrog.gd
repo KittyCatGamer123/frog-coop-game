@@ -69,7 +69,7 @@ func player_movement(delta: float) -> void:
 	if direction != 0:
 		velocity.x = move_toward(velocity.x, direction * MaxMovementSpeed, AccelerationSpeed * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, DecelerationSpeed * delta)
+		velocity.x = move_toward(velocity.x, 0, DecelerationSpeed)
 
 func player_jump() -> void:
 	if tongue_mode_active:
