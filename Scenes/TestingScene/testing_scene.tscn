@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://b660dkg26kvyd" path="res://Entities/LevelComponents/LevelTilemap/LevelTileset.tres" id="1_bc8an"]
 [ext_resource type="PackedScene" uid="uid://gpx2pwp5u0ig" path="res://Entities/Characters/PlayerFrog/PlayerFrog.tscn" id="2_a5apg"]
 [ext_resource type="PackedScene" uid="uid://brx5a7glscm73" path="res://Entities/UI/game_ui.tscn" id="2_peglh"]
+[ext_resource type="PackedScene" uid="uid://b872x1yr1ek3s" path="res://Scenes/Levels/LevelOne.tscn" id="3_5um5a"]
 [ext_resource type="PackedScene" uid="uid://ct247nsgcyspb" path="res://Entities/LevelComponents/Button/Button.tscn" id="3_dlj7s"]
 [ext_resource type="PackedScene" uid="uid://d287svme356tx" path="res://Entities/LevelComponents/Liquid/LevelLiquid.tscn" id="3_gcdjp"]
 [ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="4_02pm4"]
@@ -11,6 +12,45 @@
 [ext_resource type="PackedScene" uid="uid://bs65egd1ns6lk" path="res://Entities/LevelComponents/Checkpoint/Checkpoint.tscn" id="8_viqc3"]
 [ext_resource type="PackedScene" uid="uid://ceq3yiwf3yv60" path="res://Entities/LevelComponents/Collectables/Fireflies/Firefly.tscn" id="9_124ar"]
 [ext_resource type="PackedScene" uid="uid://cbb6khdui7ori" path="res://Entities/LevelComponents/Collectables/Coins/Coin.tscn" id="11_ni5xp"]
+[ext_resource type="Script" uid="uid://dwerypyebxjqw" path="res://Entities/LevelComponents/Targets/targetChecker.gd" id="12_4cru3"]
+[ext_resource type="Script" uid="uid://buin2jkltvxl1" path="res://Entities/LevelComponents/Targets/target.gd" id="13_5um5a"]
+[ext_resource type="Texture2D" uid="uid://cgo5w4e82vjp" path="res://Entities/LevelComponents/Targets/WaterTarget.png" id="14_7121s"]
+[ext_resource type="Texture2D" uid="uid://3ebqvvlxysaw" path="res://Entities/LevelComponents/Targets/TreeTarget.png" id="15_j7sio"]
+
+[sub_resource type="Curve" id="Curve_wj0vd"]
+_data = [Vector2(1e-05, 0), 0.0, 0.0, 0, 0, Vector2(0.1418919, 1), 0.0, 0.0, 0, 0, Vector2(0.81081086, 0.79775286), -1.187801, -1.187801, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_wj0vd"]
+curve = SubResource("Curve_wj0vd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5um5a"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(50.4, 6.75, 0)
+angle_min = -720.0
+angle_max = 720.0
+spread = 0.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, -9.6, 0)
+scale_min = 0.3848232
+scale_max = 0.3848232
+scale_curve = SubResource("CurveTexture_wj0vd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7121s"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(50.4, 6.75, 0)
+angle_min = -720.0
+angle_max = 720.0
+spread = 0.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, -9.6, 0)
+scale_min = 0.3848232
+scale_max = 0.75624806
+scale_curve = SubResource("CurveTexture_wj0vd")
 
 [sub_resource type="Gradient" id="Gradient_gcdjp"]
 offsets = PackedFloat32Array(0, 0.25, 0.6830065, 1)
@@ -56,11 +96,16 @@ anim_speed_min = 2.0
 anim_speed_max = 5.0
 anim_offset_max = 1.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 8.0
+
 [node name="TestingScene" type="Node2D" unique_id=1595083842 node_paths=PackedStringArray("NodesDisabledOnStart")]
 script = ExtResource("1_0hi6p")
 NodesDisabledOnStart = [NodePath("TileMap-Toggle1")]
 
 [node name="GameUI" parent="." unique_id=1912629281 instance=ExtResource("2_peglh")]
+nextLevel = ExtResource("3_5um5a")
+goalTime = 100
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=471248184]
 zoom = Vector2(1.5, 1.5)
@@ -107,8 +152,8 @@ JumpForce = 275.0
 [node name="Posion" parent="." unique_id=802626208 instance=ExtResource("3_gcdjp")]
 position = Vector2(-192, 196)
 
-[node name="Polygon2D" parent="Posion" index="1" unique_id=1742014653]
-color = Color(0.39607844, 0.6, 0.30588236, 0.6666667)
+[node name="GPUParticles2D" parent="Posion" index="2" unique_id=627355419]
+process_material = SubResource("ParticleProcessMaterial_5um5a")
 
 [node name="Water" parent="." unique_id=44827135 instance=ExtResource("3_gcdjp")]
 position = Vector2(336, 64)
@@ -120,6 +165,10 @@ polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35
 [node name="Polygon2D" parent="Water" index="1" unique_id=1742014653]
 color = Color(0.30588236, 0.56078434, 0.6, 0.6666667)
 polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35, 0, 39, 0, 42, 1, 45, 2, 48, 0, 48, 160, 0, 160, 0, 0)
+
+[node name="GPUParticles2D" parent="Water" index="2" unique_id=627355419]
+emitting = true
+process_material = SubResource("ParticleProcessMaterial_7121s")
 
 [node name="Confetti1" type="GPUParticles2D" parent="." unique_id=808450959]
 position = Vector2(-284, 253)
@@ -148,13 +197,49 @@ position = Vector2(-51, 149)
 index = 1
 checkpointTexture = ExtResource("4_02pm4")
 
-[node name="Firefly" parent="." unique_id=1261588188 instance=ExtResource("9_124ar")]
-position = Vector2(52, 141)
-
 [node name="Coin" parent="." unique_id=1121543404 instance=ExtResource("11_ni5xp")]
 position = Vector2(276, 162)
 
+[node name="Firefly" parent="." unique_id=1261588188 instance=ExtResource("9_124ar")]
+position = Vector2(269, 191)
+
+[node name="Targets" type="Node2D" parent="." unique_id=2003471227 node_paths=PackedStringArray("targets")]
+position = Vector2(157, 159)
+script = ExtResource("12_4cru3")
+targets = [NodePath("WaterTarget"), NodePath("TreeTarget")]
+
+[node name="WaterTarget" type="Area2D" parent="Targets" unique_id=1653708953]
+position = Vector2(130, 34)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("13_5um5a")
+
+[node name="Sprite2D" type="Sprite2D" parent="Targets/WaterTarget" unique_id=1057573171]
+texture = ExtResource("14_7121s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Targets/WaterTarget" unique_id=1323825503]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="TreeTarget" type="Area2D" parent="Targets" unique_id=1548874126]
+position = Vector2(-429, 33)
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("13_5um5a")
+
+[node name="Sprite2D" type="Sprite2D" parent="Targets/TreeTarget" unique_id=2107067132]
+texture = ExtResource("15_j7sio")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Targets/TreeTarget" unique_id=1022499565]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Firefly2" parent="." unique_id=1261645282 instance=ExtResource("9_124ar")]
+position = Vector2(304, 160)
+
 [connection signal="body_entered" from="Button/Area2D" to="Button" method="body_entered"]
+[connection signal="body_entered" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_entered"]
+[connection signal="body_exited" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_exited"]
+[connection signal="body_entered" from="Targets/TreeTarget" to="Targets/TreeTarget" method="_on_body_entered"]
+[connection signal="body_exited" from="Targets/TreeTarget" to="Targets/TreeTarget" method="_on_body_exited"]
 
 [editable path="Button"]
 [editable path="Posion"]

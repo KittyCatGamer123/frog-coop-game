@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://brejlylupp1el"]
+
+[ext_resource type="Script" uid="uid://dwerypyebxjqw" path="res://Entities/LevelComponents/Targets/targetChecker.gd" id="1_m8rvg"]
+[ext_resource type="Script" uid="uid://buin2jkltvxl1" path="res://Entities/LevelComponents/Targets/target.gd" id="1_q3n4j"]
+[ext_resource type="Texture2D" uid="uid://cgo5w4e82vjp" path="res://Entities/LevelComponents/Targets/WaterTarget.png" id="2_m8rvg"]
+[ext_resource type="Texture2D" uid="uid://3ebqvvlxysaw" path="res://Entities/LevelComponents/Targets/TreeTarget.png" id="3_bug54"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 8.0
+
+[node name="Targets" type="Node2D" unique_id=2003471227 node_paths=PackedStringArray("targets")]
+script = ExtResource("1_m8rvg")
+targets = [NodePath("WaterTarget"), NodePath("TreeTarget")]
+
+[node name="WaterTarget" type="Area2D" parent="." unique_id=1653708953]
+position = Vector2(8, 0)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_q3n4j")
+
+[node name="Sprite2D" type="Sprite2D" parent="WaterTarget" unique_id=1057573171]
+texture = ExtResource("2_m8rvg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WaterTarget" unique_id=1323825503]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="TreeTarget" type="Area2D" parent="." unique_id=1548874126]
+position = Vector2(-8, 0)
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_q3n4j")
+
+[node name="Sprite2D" type="Sprite2D" parent="TreeTarget" unique_id=2107067132]
+texture = ExtResource("3_bug54")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TreeTarget" unique_id=1022499565]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[connection signal="body_entered" from="WaterTarget" to="WaterTarget" method="_on_body_entered"]
+[connection signal="body_exited" from="WaterTarget" to="WaterTarget" method="_on_body_exited"]
+[connection signal="body_entered" from="TreeTarget" to="TreeTarget" method="_on_body_entered"]
+[connection signal="body_exited" from="TreeTarget" to="TreeTarget" method="_on_body_exited"]
