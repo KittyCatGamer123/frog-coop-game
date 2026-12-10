@@ -80,7 +80,7 @@ func finishLevel() -> void:
 	if not game_scene.game_active:
 		return
 	game_scene.game_active = false
-	Global.levelTime = game_scene.level_timer - game_timer.time_left
+	Global.levelTime = game_scene.level_timer + overtime_passed
 	game_timer.paused = true
 	star_screen.showStars()
 	
