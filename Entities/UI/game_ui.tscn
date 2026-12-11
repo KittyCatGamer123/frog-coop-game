@@ -8,9 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://cl6mgpv2rmgam" path="res://Entities/UI/StarBlank.png" id="4_24yvr"]
 [ext_resource type="Script" uid="uid://b167nsw2dft2e" path="res://Entities/UI/game_over.gd" id="5_i4atj"]
 [ext_resource type="FontFile" uid="uid://batprrehwnshi" path="res://Entities/UI/Fonts/Minecraft.ttf" id="7_kgakc"]
-[ext_resource type="Texture2D" uid="uid://cgq5r0ix2imv6" path="res://Entities/UI/StartButton.png" id="7_nhr0q"]
+[ext_resource type="Texture2D" uid="uid://bumovrn0ptxax" path="res://Entities/UI/MainMenuButtons_Default.png" id="7_whsfo"]
 [ext_resource type="Texture2D" uid="uid://dipvr1pkoa0pp" path="res://Entities/UI/PauseMenuPanel.png" id="8_08trn"]
-[ext_resource type="Texture2D" uid="uid://bg5rbylbwct2n" path="res://Entities/UI/StartButton_Pressed.png" id="8_r8kxn"]
+[ext_resource type="Texture2D" uid="uid://rh4mnthklsbm" path="res://Entities/UI/MainMenuButtons_Pressed.png" id="8_se15w"]
 [ext_resource type="Script" uid="uid://b80ejy1a3e6cb" path="res://Entities/UI/pause_menu.gd" id="11_whsfo"]
 [ext_resource type="Texture2D" uid="uid://b32xq50e0qps2" path="res://Entities/UI/PauseMenuButtons_Default.png" id="12_xr5n0"]
 
@@ -20,6 +20,14 @@ font_size = 25
 shadow_size = 3
 shadow_color = Color(0, 0, 0, 0.59607846)
 shadow_offset = Vector2(2, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7sio"]
+atlas = ExtResource("7_whsfo")
+region = Rect2(24, 4, 25, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84thc"]
+atlas = ExtResource("8_se15w")
+region = Rect2(24, 6, 25, 16)
 
 [sub_resource type="LabelSettings" id="LabelSettings_xr5n0"]
 font = ExtResource("7_kgakc")
@@ -249,8 +257,8 @@ offset_right = 54.2778
 offset_bottom = 83.5
 grow_horizontal = 2
 grow_vertical = 0
-texture_normal = ExtResource("7_nhr0q")
-texture_pressed = ExtResource("8_r8kxn")
+texture_normal = SubResource("AtlasTexture_j7sio")
+texture_pressed = SubResource("AtlasTexture_84thc")
 stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Interface/StarScreen" unique_id=368382972]

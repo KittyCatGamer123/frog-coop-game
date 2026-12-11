@@ -14,7 +14,7 @@ func showStars() -> void:
 	]
 	
 	stats[0].text = "Time: %s" % [Tools.time_format(int(Global.levelTime))]
-	stats[1].text = "Time to beat: %s" % [Tools.time_format(int(Global.goalTime))]
+	stats[1].text = "Target Time: %s" % [Tools.time_format(int(Global.goalTime))]
 	stats[2].text = "Firefles: %d / %d" % [Global.fireflies, Global.totalFireflies]
 	stats[3].text = "Coins: %d / %d" % [Global.coins, Global.totalCoins]
 	
