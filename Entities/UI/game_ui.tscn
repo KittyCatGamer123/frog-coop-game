@@ -289,6 +289,7 @@ text = "Reset"
 
 [node name="PauseMenu" type="ColorRect" parent="Interface" unique_id=1521726011]
 process_mode = 2
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
