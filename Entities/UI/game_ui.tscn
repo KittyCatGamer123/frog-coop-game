@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://rh4mnthklsbm" path="res://Entities/UI/MainMenuButtons_Pressed.png" id="8_se15w"]
 [ext_resource type="Script" uid="uid://b80ejy1a3e6cb" path="res://Entities/UI/pause_menu.gd" id="11_whsfo"]
 [ext_resource type="Texture2D" uid="uid://b32xq50e0qps2" path="res://Entities/UI/PauseMenuButtons_Default.png" id="12_xr5n0"]
+[ext_resource type="AudioStream" uid="uid://77sf3nvdnnwc" path="res://Audio/SFX/ButtonUI/BubblePop1.wav" id="14_5df7i"]
+[ext_resource type="AudioStream" uid="uid://yccfbmv2p1vh" path="res://Audio/SFX/ButtonUI/BubblePop7.wav" id="15_r4sjg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vk3hd"]
 font = ExtResource("3_s2red")
@@ -122,6 +124,11 @@ _data = {
 &"RESET": SubResource("Animation_se15w"),
 &"display": SubResource("Animation_whsfo")
 }
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_whsfo"]
+streams_count = 3
+stream_0/stream = ExtResource("14_5df7i")
+stream_1/stream = ExtResource("15_r4sjg")
 
 [node name="GameUI" type="CanvasLayer" unique_id=1912629281]
 process_mode = 3
@@ -434,6 +441,12 @@ libraries/ = SubResource("AnimationLibrary_se15w")
 [node name="Timer" type="Timer" parent="." unique_id=1291319509]
 process_mode = 1
 one_shot = true
+
+[node name="SFX" type="Node" parent="." unique_id=1781388870]
+
+[node name="ButtonSFX" type="AudioStreamPlayer" parent="SFX" unique_id=1946240206]
+stream = SubResource("AudioStreamRandomizer_whsfo")
+volume_db = -12.872
 
 [connection signal="pressed" from="Interface/StarScreen/Button" to="." method="_on_next_level_button_pressed"]
 [connection signal="pressed" from="Interface/GameOver/Reset" to="." method="_on_reset_pressed"]

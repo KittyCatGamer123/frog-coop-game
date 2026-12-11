@@ -8,6 +8,7 @@ class_name Settings extends ColorRect
 @onready var music_percent: Label = $Menu/VBoxContainer/Music/Percent
 @onready var sfx_volume: HSlider = $Menu/VBoxContainer/SFXSlider
 @onready var sfx_percent: Label = $Menu/VBoxContainer/SFX/Percent
+@onready var buttonSFX: AudioStreamPlayer = $SFX/ButtonSFX
 
 func _ready() -> void:
 	animator.play("RESET")
@@ -24,6 +25,7 @@ func set_current_values() -> void:
 	sfx_volume.value = db_to_linear(AudioServer.get_bus_index("SFX"))
 
 func reset_to_defaults() -> void:
+	buttonSFX.play()
 	master_volume.value = 1
 	music_volume.value = 1
 	sfx_volume.value = 1
@@ -44,6 +46,7 @@ func volume_slider_changed(bus_index: int, value: float) -> void:
 	AudioServer.set_bus_volume_db(bus_index, linear_to_db(value))
 
 func close_menu() -> void:
+	buttonSFX.play()
 	animator.play_backwards("display")
 	await animator.animation_finished
 	queue_free()

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dl51iukkcxhke" path="res://Entities/LevelComponents/Collectables/Coins/coin.gd" id="1_3kt3n"]
 [ext_resource type="Texture2D" uid="uid://s6d0rwbpl0gj" path="res://Entities/LevelComponents/Collectables/Coins/Coin_Sprites.png" id="2_3kt3n"]
+[ext_resource type="AudioStream" uid="uid://ccslnftncxvt5" path="res://Audio/SFX/Collectible/Coin/Pickup1.wav" id="3_i0nei"]
+[ext_resource type="AudioStream" uid="uid://sbsiyli88s3e" path="res://Audio/SFX/Collectible/Coin/Pickup2.wav" id="4_be1hn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_atjvm"]
 radius = 6.0
@@ -131,6 +133,11 @@ _data = {
 &"pickup": SubResource("Animation_3kt3n")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g4v7s"]
+streams_count = 2
+stream_0/stream = ExtResource("3_i0nei")
+stream_1/stream = ExtResource("4_be1hn")
+
 [node name="Coin" type="Area2D" unique_id=1121543404 groups=["Coins"]]
 script = ExtResource("1_3kt3n")
 
@@ -144,6 +151,13 @@ frame_progress = 0.9684897
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=437954159]
 libraries/ = SubResource("AnimationLibrary_ntqaw")
+
+[node name="SFX" type="Node2D" parent="." unique_id=1509082831]
+
+[node name="PickUpSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=762239892]
+stream = SubResource("AudioStreamRandomizer_g4v7s")
+volume_db = -10.478
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

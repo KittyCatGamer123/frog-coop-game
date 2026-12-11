@@ -53,6 +53,8 @@ const TonguePositions = {
 
 var settings_scene = preload("res://Entities/UI/SettingsMenu/settings_menu.tscn")
 
+@onready var buttonSFX: AudioStreamPlayer = $"../../SFX/ButtonSFX"
+
 func _ready() -> void:
 	set_tongue("Play")
 
@@ -66,13 +68,16 @@ func set_tongue(button_id: String) -> void:
 	$"../../WaterFrog/Line2D/TongueEnd".position = water[-1]
 
 func _on_play_pressed() -> void:
+	buttonSFX.play()
 	get_tree().change_scene_to_file("res://Scenes/Levels/LevelOne.tscn")
 
 func _on_settings_pressed() -> void:
+	buttonSFX.play()
 	var s = settings_scene.instantiate()
 	add_child(s)
 
 func _on_quit_pressed() -> void:
+	buttonSFX.play()
 	get_tree().quit()
 
 

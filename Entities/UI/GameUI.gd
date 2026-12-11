@@ -18,6 +18,8 @@ class_name GameUI
 @onready var pause_menu: ColorRect = $Interface/PauseMenu
 @onready var pause_animator: AnimationPlayer = $Interface/PauseMenu/AnimationPlayer
 
+@onready var buttonSFX: AudioStreamPlayer = $SFX/ButtonSFX
+
 var settings_object: Settings = null
 var settings_scene = preload("res://Entities/UI/SettingsMenu/settings_menu.tscn")
 
@@ -119,20 +121,25 @@ func _on_timer_timeout() -> void:
 	#gameOver_screen.gameOver()
 
 func _on_next_level_button_pressed() -> void:
+	buttonSFX.play()
 	get_tree().paused = false
 	get_tree().change_scene_to_packed(nextLevel)
 
 func _on_reset_pressed() -> void:
+	buttonSFX.play()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 func _on_resume_pressed() -> void:
+	buttonSFX.play()
 	game_pause_toggle()
 	
 func _on_settings_pressed() -> void:
+	buttonSFX.play()
 	settings_object = settings_scene.instantiate()
 	pause_menu.add_child(settings_object)
 
 func _on_menu_pressed() -> void:
+	buttonSFX.play()
 	await game_pause_toggle()
 	get_tree().change_scene_to_file("res://Scenes/TitleScreen.tscn")

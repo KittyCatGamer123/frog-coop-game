@@ -42,14 +42,14 @@ scale_curve = SubResource("CurveTexture_wj0vd")
 resource_local_to_scene = true
 particle_flag_disable_z = true
 emission_shape = 3
-emission_box_extents = Vector3(50.4, 6.75, 0)
+emission_box_extents = Vector3(21.6, 39.75, 0)
 angle_min = -720.0
 angle_max = 720.0
 spread = 0.0
 initial_velocity_max = 1.0
 gravity = Vector3(0, -9.6, 0)
 scale_min = 0.3848232
-scale_max = 0.75624806
+scale_max = 1.5178932
 scale_curve = SubResource("CurveTexture_wj0vd")
 
 [sub_resource type="Gradient" id="Gradient_gcdjp"]
@@ -154,11 +154,12 @@ JumpForce = 275.0
 [node name="Posion" parent="." unique_id=802626208 instance=ExtResource("3_gcdjp")]
 position = Vector2(-192, 196)
 
-[node name="Polygon2D" parent="Posion" index="1" unique_id=1742014653]
-color = Color(0.4862745, 0.23529412, 0.88235295, 1)
-
-[node name="GPUParticles2D" parent="Posion" index="2" unique_id=627355419]
+[node name="Bubbles" parent="Posion" index="2" unique_id=627355419]
 process_material = SubResource("ParticleProcessMaterial_5um5a")
+
+[node name="DeathParticles" parent="Posion" index="4" unique_id=79028362]
+visible = false
+emitting = false
 
 [node name="Water" parent="." unique_id=44827135 instance=ExtResource("3_gcdjp")]
 position = Vector2(336, 64)
@@ -171,9 +172,18 @@ polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35
 color = Color(0.30588236, 0.56078434, 0.6, 1)
 polygon = PackedVector2Array(3, -1, 8, 0, 14, 0, 19, -1, 24, 0, 28, 1, 32, 1, 35, 0, 39, 0, 42, 1, 45, 2, 48, 0, 48, 160, 0, 160, 0, 0)
 
-[node name="GPUParticles2D" parent="Water" index="2" unique_id=627355419]
+[node name="Bubbles" parent="Water" index="2" unique_id=627355419]
+visible = true
+position = Vector2(24, 119.25)
 emitting = true
 process_material = SubResource("ParticleProcessMaterial_7121s")
+
+[node name="PosionLight" parent="Water" index="3" unique_id=1812206010]
+visible = false
+
+[node name="DeathParticles" parent="Water" index="4" unique_id=79028362]
+visible = false
+emitting = false
 
 [node name="Confetti1" type="GPUParticles2D" parent="." unique_id=808450959]
 position = Vector2(-284, 253)

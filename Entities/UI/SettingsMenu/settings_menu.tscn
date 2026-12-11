@@ -5,6 +5,8 @@
 [ext_resource type="FontFile" uid="uid://cm8exf2vajrdx" path="res://Entities/UI/Fonts/Pixelta.ttf" id="3_602qg"]
 [ext_resource type="Texture2D" uid="uid://b32xq50e0qps2" path="res://Entities/UI/PauseMenuButtons_Default.png" id="4_vghhm"]
 [ext_resource type="Texture2D" uid="uid://dq0lwhqobqv8e" path="res://Entities/UI/PauseMenuButtons_Pressed.png" id="5_hsoy1"]
+[ext_resource type="AudioStream" uid="uid://77sf3nvdnnwc" path="res://Audio/SFX/ButtonUI/BubblePop1.wav" id="6_oes41"]
+[ext_resource type="AudioStream" uid="uid://yccfbmv2p1vh" path="res://Audio/SFX/ButtonUI/BubblePop7.wav" id="7_hjmw5"]
 
 [sub_resource type="Animation" id="Animation_hsoy1"]
 length = 0.001
@@ -150,6 +152,11 @@ region = Rect2(51, 3, 11, 13)
 [sub_resource type="AtlasTexture" id="AtlasTexture_hsoy1"]
 atlas = ExtResource("5_hsoy1")
 region = Rect2(51, 3, 11, 13)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ppkvl"]
+streams_count = 3
+stream_0/stream = ExtResource("6_oes41")
+stream_1/stream = ExtResource("7_hjmw5")
 
 [node name="Settings" type="ColorRect" unique_id=2058810568]
 process_mode = 3
@@ -402,6 +409,12 @@ texture_normal = SubResource("AtlasTexture_602qg")
 texture_pressed = SubResource("AtlasTexture_hsoy1")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="SFX" type="Node" parent="." unique_id=2126219307]
+
+[node name="ButtonSFX" type="AudioStreamPlayer" parent="SFX" unique_id=1076493673]
+stream = SubResource("AudioStreamRandomizer_ppkvl")
+volume_db = -12.872
 
 [connection signal="pressed" from="Menu/VBoxContainer/ButtonOptions/Control/Reset" to="." method="reset_to_defaults"]
 [connection signal="pressed" from="Menu/VBoxContainer/ButtonOptions/Control2/OK" to="." method="close_menu"]
