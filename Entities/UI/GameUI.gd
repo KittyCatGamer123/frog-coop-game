@@ -16,6 +16,10 @@ class_name GameUI
 @onready var gameOver_screen: ColorRect = $Interface/GameOver
 
 @onready var pause_menu: ColorRect = $Interface/PauseMenu
+@onready var pause_animator: AnimationPlayer = $Interface/PauseMenu/AnimationPlayer
+
+var settings_object: Settings = null
+var settings_scene = preload("res://Entities/UI/SettingsMenu/settings_menu.tscn")
 
 # Position of timer display on screen so that 
 # when frogs pass by, we can hide it
@@ -40,6 +44,7 @@ func _ready() -> void:
 	timer_panel.position = timer_display_positions["Unpaused"]
 	
 	pause_menu.visible = false
+	pause_animator.play("RESET")
 
 func start_game() -> void:
 	Global.resetLevelStats(
@@ -73,7 +78,18 @@ func game_pause_toggle() -> void:
 	var pause_status: bool = !get_tree().paused
 	
 	get_tree().paused = pause_status
-	pause_menu.visible = pause_status
+	
+	if settings_object != null and !pause_status:
+		await settings_object.close_menu()
+	
+	if pause_status: 
+		pause_menu.visible = true
+		pause_animator.play("display")
+	else: 
+		pause_animator.play_backwards("display")
+		await pause_animator.animation_finished
+		pause_menu.visible = false
+	
 	timer_panel.position = timer_display_positions["Paused" if pause_status else "Unpaused"]
 
 func finishLevel() -> void:
@@ -114,8 +130,9 @@ func _on_resume_pressed() -> void:
 	game_pause_toggle()
 	
 func _on_settings_pressed() -> void:
-	pass # Replace with function body.
+	settings_object = settings_scene.instantiate()
+	pause_menu.add_child(settings_object)
 
 func _on_menu_pressed() -> void:
-	game_pause_toggle()
+	await game_pause_toggle()
 	get_tree().change_scene_to_file("res://Scenes/TitleScreen.tscn")

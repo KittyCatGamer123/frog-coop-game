@@ -1,0 +1,355 @@
+[gd_scene format=3 uid="uid://ffr7l7xsnnat"]
+
+[ext_resource type="Script" uid="uid://doafoq7ld464k" path="res://Entities/UI/SettingsMenu/settings_menu.gd" id="1_q4v5n"]
+[ext_resource type="Texture2D" uid="uid://dipvr1pkoa0pp" path="res://Entities/UI/PauseMenuPanel.png" id="2_oh8u8"]
+[ext_resource type="FontFile" uid="uid://cm8exf2vajrdx" path="res://Entities/UI/Fonts/Pixelta.ttf" id="3_602qg"]
+[ext_resource type="Texture2D" uid="uid://b32xq50e0qps2" path="res://Entities/UI/PauseMenuButtons_Default.png" id="4_vghhm"]
+[ext_resource type="Texture2D" uid="uid://dq0lwhqobqv8e" path="res://Entities/UI/PauseMenuButtons_Pressed.png" id="5_hsoy1"]
+
+[sub_resource type="Animation" id="Animation_hsoy1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Menu:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_q6tp1"]
+resource_name = "display"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Menu:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.5882353)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q4v5n"]
+_data = {
+&"RESET": SubResource("Animation_hsoy1"),
+&"display": SubResource("Animation_q6tp1")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_oh8u8"]
+font = ExtResource("3_602qg")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_602qg"]
+font = ExtResource("3_602qg")
+font_size = 30
+font_color = Color(0.33218533, 0.2301462, 0.16139805, 1)
+shadow_color = Color(0, 0, 0, 0.15294118)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vghhm"]
+font = ExtResource("3_602qg")
+font_size = 30
+font_color = Color(1, 0.78400004, 0.64, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.3764706)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hsoy1"]
+load_path = "res://.godot/imported/PauseMenuButtons_Default.png-0c32c26bd16169fb4fe6bb1059ed0618.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oes41"]
+atlas = SubResource("CompressedTexture2D_hsoy1")
+region = Rect2(51, 33, 27, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjmw5"]
+atlas = ExtResource("5_hsoy1")
+region = Rect2(51, 33, 27, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t54yv"]
+atlas = ExtResource("4_vghhm")
+region = Rect2(51, 18, 15, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6her1"]
+atlas = ExtResource("5_hsoy1")
+region = Rect2(51, 18, 15, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_602qg"]
+atlas = ExtResource("4_vghhm")
+region = Rect2(51, 3, 11, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsoy1"]
+atlas = ExtResource("5_hsoy1")
+region = Rect2(51, 3, 11, 13)
+
+[node name="Settings" type="ColorRect" unique_id=2058810568]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("1_q4v5n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=893966483]
+libraries/ = SubResource("AnimationLibrary_q4v5n")
+
+[node name="Menu" type="TextureRect" parent="." unique_id=1948642035]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_oh8u8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu" unique_id=1165438914]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -189.0
+offset_right = 172.0
+offset_bottom = 211.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Menu/VBoxContainer" unique_id=188709067]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_oh8u8")
+horizontal_alignment = 1
+
+[node name="Master" type="Control" parent="Menu/VBoxContainer" unique_id=1413377098]
+custom_minimum_size = Vector2(0, 43)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Menu/VBoxContainer/Master" unique_id=586150948]
+custom_minimum_size = Vector2(0, -100)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -16.5
+offset_right = 152.0
+offset_bottom = 16.5
+grow_vertical = 2
+text = "Master Volume"
+label_settings = SubResource("LabelSettings_602qg")
+
+[node name="Percent" type="Label" parent="Menu/VBoxContainer/Master" unique_id=193614281]
+custom_minimum_size = Vector2(0, -100)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -16.5
+offset_bottom = 16.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "100%"
+label_settings = SubResource("LabelSettings_vghhm")
+horizontal_alignment = 2
+
+[node name="MasterSlider" type="HSlider" parent="Menu/VBoxContainer" unique_id=1286868293]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+value = 1.0
+
+[node name="Music" type="Control" parent="Menu/VBoxContainer" unique_id=314137076]
+custom_minimum_size = Vector2(0, 43)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Menu/VBoxContainer/Music" unique_id=1472891783]
+custom_minimum_size = Vector2(0, -100)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -16.5
+offset_right = 152.0
+offset_bottom = 16.5
+grow_vertical = 2
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_602qg")
+
+[node name="Percent" type="Label" parent="Menu/VBoxContainer/Music" unique_id=1753000676]
+custom_minimum_size = Vector2(0, -100)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -16.5
+offset_bottom = 16.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "100%"
+label_settings = SubResource("LabelSettings_vghhm")
+horizontal_alignment = 2
+
+[node name="MusicSlider" type="HSlider" parent="Menu/VBoxContainer" unique_id=1356675617]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+value = 1.0
+
+[node name="SFX" type="Control" parent="Menu/VBoxContainer" unique_id=1974042555]
+custom_minimum_size = Vector2(0, 43)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Menu/VBoxContainer/SFX" unique_id=1201719817]
+custom_minimum_size = Vector2(0, -100)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -16.5
+offset_right = 152.0
+offset_bottom = 16.5
+grow_vertical = 2
+text = "SFX Volume"
+label_settings = SubResource("LabelSettings_602qg")
+
+[node name="Percent" type="Label" parent="Menu/VBoxContainer/SFX" unique_id=1178362335]
+custom_minimum_size = Vector2(0, -100)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -16.5
+offset_bottom = 16.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "100%"
+label_settings = SubResource("LabelSettings_vghhm")
+horizontal_alignment = 2
+
+[node name="SFXSlider" type="HSlider" parent="Menu/VBoxContainer" unique_id=1653275028]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+value = 1.0
+
+[node name="ButtonOptions" type="HBoxContainer" parent="Menu/VBoxContainer" unique_id=1702107045]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Control" type="Control" parent="Menu/VBoxContainer/ButtonOptions" unique_id=1320229901]
+custom_minimum_size = Vector2(110, 60)
+layout_mode = 2
+
+[node name="Reset" type="TextureButton" parent="Menu/VBoxContainer/ButtonOptions/Control" unique_id=787533453]
+custom_minimum_size = Vector2(106, 50)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.0
+offset_top = -25.0
+offset_right = 53.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_oes41")
+texture_pressed = SubResource("AtlasTexture_hjmw5")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Control2" type="Control" parent="Menu/VBoxContainer/ButtonOptions" unique_id=746322399]
+custom_minimum_size = Vector2(110, 60)
+layout_mode = 2
+
+[node name="OK" type="TextureButton" parent="Menu/VBoxContainer/ButtonOptions/Control2" unique_id=100060443]
+custom_minimum_size = Vector2(56, 50)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -25.0
+offset_right = 28.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_t54yv")
+texture_pressed = SubResource("AtlasTexture_6her1")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="CloseMenu" type="TextureButton" parent="Menu" unique_id=1662024500]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -451.0
+offset_top = 144.0
+offset_right = -400.0
+offset_bottom = 195.0
+grow_horizontal = 0
+texture_normal = SubResource("AtlasTexture_602qg")
+texture_pressed = SubResource("AtlasTexture_hsoy1")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="Menu/VBoxContainer/ButtonOptions/Control/Reset" to="." method="reset_to_defaults"]
+[connection signal="pressed" from="Menu/VBoxContainer/ButtonOptions/Control2/OK" to="." method="close_menu"]
+[connection signal="pressed" from="Menu/CloseMenu" to="." method="close_menu"]

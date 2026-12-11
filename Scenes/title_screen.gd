@@ -51,6 +51,8 @@ const TonguePositions = {
 	}
 }
 
+var settings_scene = preload("res://Entities/UI/SettingsMenu/settings_menu.tscn")
+
 func _ready() -> void:
 	set_tongue("Play")
 
@@ -67,7 +69,8 @@ func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Levels/LevelOne.tscn")
 
 func _on_settings_pressed() -> void:
-	pass # Replace with function body.
+	var s = settings_scene.instantiate()
+	add_child(s)
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()

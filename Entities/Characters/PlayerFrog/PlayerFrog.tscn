@@ -297,7 +297,7 @@ position = Vector2(1.9999998, -3.25)
 scale = Vector2(1.022, 1)
 sprite_frames = SubResource("SpriteFrames_rwmoa")
 animation = &"tree_idle"
-frame_progress = 0.007179321
+frame_progress = 0.041523654
 flip_h = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=497265433]
@@ -346,27 +346,33 @@ shape = SubResource("RectangleShape2D_1ay4j")
 [node name="JumpSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=265725015]
 stream = SubResource("AudioStreamRandomizer_fubib")
 volume_db = -18.467
+bus = &"SFX"
 
 [node name="LandSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1116788798]
 stream = ExtResource("7_2kify")
 volume_db = -13.607
+bus = &"SFX"
 
 [node name="TongueSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=409382127]
 stream = SubResource("AudioStreamRandomizer_hyjrm")
 volume_db = -17.496
 pitch_scale = 1.11
+bus = &"SFX"
 
 [node name="StepSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=16544702]
 stream = SubResource("AudioStreamRandomizer_p6jvo")
 volume_db = -24.299
+bus = &"SFX"
 
 [node name="WaterLandSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=703987064]
 stream = SubResource("AudioStreamRandomizer_2kify")
 volume_db = -18.467
+bus = &"SFX"
 
 [node name="WaterJumpSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1347516651]
 stream = SubResource("AudioStreamRandomizer_6gy7t")
 volume_db = -16.523
+bus = &"SFX"
 
 [node name="LandParticle" type="GPUParticles2D" parent="." unique_id=219342310]
 position = Vector2(1, 9)

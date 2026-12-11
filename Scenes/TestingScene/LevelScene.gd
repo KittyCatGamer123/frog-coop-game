@@ -9,6 +9,8 @@ var NodesDisabled: Array[Node] = []
 ## The overall timer for the Level for the players to complete.
 @export var level_timer: float = 100
 
+@export var music_player: AudioStreamPlayer
+
 var game_active: bool = false
 
 @onready var game_ui: GameUI = $GameUI
@@ -20,6 +22,9 @@ func _ready() -> void:
 func start_game() -> void:
 	game_ui.start_game()
 	game_active = true
+	
+	if music_player:
+		music_player.play()
 
 func toggle_node(obj: Node) -> void:
 	if obj in NodesDisabled:
