@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="1_g54lq"]
 [ext_resource type="Texture2D" uid="uid://ba1atimuw7v3n" path="res://Entities/LevelComponents/LevelTilemap/Tilemap.png" id="2_m5ykk"]
+[ext_resource type="Texture2D" uid="uid://drprxqlmdqcux" path="res://Entities/LevelComponents/MovingPlatforms/Log_Sprite.png" id="3_yyu45"]
+[ext_resource type="Texture2D" uid="uid://cjrj02rlli4db" path="res://Entities/LevelComponents/MovingPlatforms/Cloud_Sprite.png" id="4_uomfb"]
+[ext_resource type="Texture2D" uid="uid://bcs2gv0te7okv" path="res://Entities/LevelComponents/Targets/Wood_Sprite.png" id="5_y1ho6"]
+[ext_resource type="Texture2D" uid="uid://bn0sjtmfm8tlf" path="res://Entities/LevelComponents/Targets/Door_Sprite.png" id="6_l60h1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a5apg"]
 texture = ExtResource("1_g54lq")
@@ -223,8 +227,36 @@ texture = ExtResource("2_m5ykk")
 6:14/0 = 0
 6:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.755479, 8, -5.935337, 8, 0, -8, 0)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uomfb"]
+texture = ExtResource("3_yyu45")
+texture_region_size = Vector2i(25, 9)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.25408, -4.56865, 9.892231, -4.6763268, 12.284591, -2.3350878, 12.183064, 2.5381384, 10.355605, 4.467124, -9.949504, 4.3655987, -12.487642, 2.5381384, -12.386117, -2.3350878)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y1ho6"]
+texture = ExtResource("4_uomfb")
+texture_region_size = Vector2i(23, 11)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.086299, -2.5788834, 8.653586, -2.464266, 11.519012, 5.5589266, -11.461704, 5.501618)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l60h1"]
+texture = ExtResource("5_y1ho6")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sn635"]
+texture = ExtResource("6_l60h1")
+texture_region_size = Vector2i(18, 15)
+0:0/size_in_atlas = Vector2i(1, 2)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -9)
+
 [resource]
 physics_layer_0/collision_layer = 3
 physics_layer_0/collision_mask = 3
 sources/0 = SubResource("TileSetAtlasSource_a5apg")
 sources/1 = SubResource("TileSetAtlasSource_yyu45")
+sources/3 = SubResource("TileSetAtlasSource_uomfb")
+sources/4 = SubResource("TileSetAtlasSource_y1ho6")
+sources/5 = SubResource("TileSetAtlasSource_l60h1")
+sources/6 = SubResource("TileSetAtlasSource_sn635")

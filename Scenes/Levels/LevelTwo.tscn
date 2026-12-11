@@ -6,10 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://drt5ft7pcmq7y" path="res://Scenes/Levels/LevelThree.tscn" id="4_6ts71"]
 [ext_resource type="PackedScene" uid="uid://gpx2pwp5u0ig" path="res://Entities/Characters/PlayerFrog/PlayerFrog.tscn" id="4_kpw33"]
 [ext_resource type="PackedScene" uid="uid://d287svme356tx" path="res://Entities/LevelComponents/Liquid/LevelLiquid.tscn" id="6_3hbrn"]
+[ext_resource type="Texture2D" uid="uid://cjrj02rlli4db" path="res://Entities/LevelComponents/MovingPlatforms/Cloud_Sprite.png" id="7_0r51q"]
 [ext_resource type="PackedScene" uid="uid://brx5a7glscm73" path="res://Entities/UI/game_ui.tscn" id="7_v2hcf"]
 [ext_resource type="PackedScene" uid="uid://dsyfbxxlsce7g" path="res://Entities/LevelComponents/MovingPlatforms/MovingPlatform.tscn" id="8_7vcdi"]
 [ext_resource type="PackedScene" uid="uid://dghl28m6vyfbo" path="res://Entities/LevelComponents/Lever/Lever.tscn" id="9_7vcdi"]
-[ext_resource type="Texture2D" uid="uid://djvb88453yy0p" path="res://Entities/LevelComponents/LevelTilemap/Whitetile.png" id="9_kpw33"]
 [ext_resource type="PackedScene" uid="uid://ceq3yiwf3yv60" path="res://Entities/LevelComponents/Collectables/Fireflies/Firefly.tscn" id="11_568p4"]
 [ext_resource type="PackedScene" uid="uid://cbb6khdui7ori" path="res://Entities/LevelComponents/Collectables/Coins/Coin.tscn" id="12_3hbrn"]
 [ext_resource type="Texture2D" uid="uid://cgo5w4e82vjp" path="res://Entities/LevelComponents/Targets/WaterTarget.png" id="12_v2hcf"]
@@ -18,6 +18,8 @@
 [ext_resource type="Script" uid="uid://dwerypyebxjqw" path="res://Entities/LevelComponents/Targets/targetChecker.gd" id="16_s1fvg"]
 [ext_resource type="Script" uid="uid://buin2jkltvxl1" path="res://Entities/LevelComponents/Targets/target.gd" id="17_0r51q"]
 [ext_resource type="AudioStream" uid="uid://dddph6rknu2y7" path="res://Audio/Music/BeepBox-Song2.wav" id="18_0r51q"]
+[ext_resource type="PackedScene" uid="uid://bs65egd1ns6lk" path="res://Entities/LevelComponents/Checkpoint/Checkpoint.tscn" id="19_dweqo"]
+[ext_resource type="Texture2D" uid="uid://bi0gdxx0q6lc2" path="res://Entities/LevelComponents/Checkpoint/CheckpointFlag.png" id="20_tvl2g"]
 
 [sub_resource type="Curve2D" id="Curve2D_k2lt2"]
 _data = {
@@ -32,7 +34,7 @@ point_count = 4
 [sub_resource type="CurveTexture" id="CurveTexture_kpw33"]
 curve = SubResource("Curve_568p4")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dweqo"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0r51q"]
 resource_local_to_scene = true
 particle_flag_disable_z = true
 emission_shape = 3
@@ -77,7 +79,7 @@ tile_map_data = PackedByteArray("AAAWACgAAQAUAAQAAAAKACoAAQARAAYAAAALACoAAQASAAY
 tile_set = ExtResource("2_c3q6p")
 
 [node name="TileMap- Toggle1" type="TileMapLayer" parent="." unique_id=1836596021]
-tile_map_data = PackedByteArray("AAAbACgAAAAAAAAAAAAbACcAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAbACgABQAAAAAAAAAbACcABQAAAAAAAAA=")
 tile_set = ExtResource("2_c3q6p")
 
 [node name="TileMap- Toggle4" type="TileMapLayer" parent="." unique_id=519533044]
@@ -85,7 +87,7 @@ tile_map_data = PackedByteArray("AAArACUAAQAEAA4AAAAsACUAAQAFAA4AAAA=")
 tile_set = ExtResource("2_c3q6p")
 
 [node name="TileMap- Toggle2" type="TileMapLayer" parent="." unique_id=1878450477]
-tile_map_data = PackedByteArray("AAAQAB4AAAAAAAAAAAAQAB0AAAAAAAAAAAAfAB8AAAAAAAAAAAAiAB8AAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAQAB4ABQAAAAAAAAAQAB0ABQAAAAAAAAAfAB8ABQAAAAAAAAAiAB8ABQAAAAAAAAA=")
 tile_set = ExtResource("2_c3q6p")
 
 [node name="TileMap- Toggle3" type="TileMapLayer" parent="." unique_id=2032201330]
@@ -93,7 +95,7 @@ tile_map_data = PackedByteArray("AAAGABMAAQAEAA4AAAAHABMAAQAFAA4AAAA=")
 tile_set = ExtResource("2_c3q6p")
 
 [node name="TileMap- Toggle5" type="TileMapLayer" parent="." unique_id=2065589763]
-tile_map_data = PackedByteArray("AAAOABgAAAAAAAAAAAAOABcAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAOABgABQAAAAAAAAAOABcABQAAAAAAAAA=")
 tile_set = ExtResource("2_c3q6p")
 
 [node name="TileMap- Toggle6" type="TileMapLayer" parent="." unique_id=1734076848]
@@ -101,7 +103,7 @@ tile_map_data = PackedByteArray("AAAuAB4AAQAEAA4AAAAvAB4AAQAFAA4AAAA=")
 tile_set = ExtResource("2_c3q6p")
 
 [node name="TileMap- Toggle7" type="TileMapLayer" parent="." unique_id=1767624217]
-tile_map_data = PackedByteArray("AAAeABAAAAAAAAAAAAAeABEAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAeABAABgAAAAAAAAA=")
 tile_set = ExtResource("2_c3q6p")
 
 [node name="TileMap- Toggle8" type="TileMapLayer" parent="." unique_id=1593332170]
@@ -130,7 +132,7 @@ JumpForce = 275.0
 [node name="MovingPlatform" parent="." unique_id=146062073 instance=ExtResource("8_7vcdi")]
 position = Vector2(186, 499.53976)
 curve = SubResource("Curve2D_k2lt2")
-platformTexture = ExtResource("9_kpw33")
+platformTexture = ExtResource("7_0r51q")
 speed = 55
 
 [node name="Poison" type="Node" parent="." unique_id=1041300719]
@@ -368,7 +370,7 @@ texture = ExtResource("13_6ts71")
 [node name="RainParticles" parent="PostProcessing" unique_id=1964852699 instance=ExtResource("15_rqake")]
 position = Vector2(360, 199.7839)
 scale = Vector2(1, 0.9989195)
-process_material = SubResource("ParticleProcessMaterial_dweqo")
+process_material = SubResource("ParticleProcessMaterial_0r51q")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="PostProcessing" unique_id=754533408]
 scale = Vector2(1, 0.9989195)
@@ -468,7 +470,18 @@ shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=549905850]
 stream = ExtResource("18_0r51q")
-bus = &"Music"
+
+[node name="Checkpoint" parent="." unique_id=86660075 instance=ExtResource("19_dweqo")]
+position = Vector2(287, 322.3483)
+checkpointTexture = ExtResource("20_tvl2g")
+scaleWidth = 2.0
+scaleHeight = 2.0
+
+[node name="Checkpoint2" parent="." unique_id=1356878779 instance=ExtResource("19_dweqo")]
+position = Vector2(721, 464.50192)
+checkpointTexture = ExtResource("20_tvl2g")
+scaleWidth = 2.0
+scaleHeight = 2.0
 
 [connection signal="body_entered" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_entered"]
 [connection signal="body_exited" from="Targets/WaterTarget" to="Targets/WaterTarget" method="_on_body_exited"]
