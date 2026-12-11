@@ -84,7 +84,6 @@ func finishLevel() -> void:
 	game_timer.paused = true
 	star_screen.showStars()
 	timer_panel.visible = false
-	
 
 func update_timer_display() -> void:
 	timer_display.self_modulate = timer_status_colours[overtime_active]
@@ -103,12 +102,20 @@ func _on_timer_timeout() -> void:
 	#game_scene.game_active = false
 	#gameOver_screen.gameOver()
 
-
 func _on_next_level_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_packed(nextLevel)
 
-
 func _on_reset_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+func _on_resume_pressed() -> void:
+	game_pause_toggle()
+	
+func _on_settings_pressed() -> void:
+	pass # Replace with function body.
+
+func _on_menu_pressed() -> void:
+	game_pause_toggle()
+	get_tree().change_scene_to_file("res://Scenes/TitleScreen.tscn")

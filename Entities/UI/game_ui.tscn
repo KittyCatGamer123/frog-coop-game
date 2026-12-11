@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cgq5r0ix2imv6" path="res://Entities/UI/StartButton.png" id="7_nhr0q"]
 [ext_resource type="Texture2D" uid="uid://dipvr1pkoa0pp" path="res://Entities/UI/PauseMenuPanel.png" id="8_08trn"]
 [ext_resource type="Texture2D" uid="uid://bg5rbylbwct2n" path="res://Entities/UI/StartButton_Pressed.png" id="8_r8kxn"]
+[ext_resource type="Script" uid="uid://b80ejy1a3e6cb" path="res://Entities/UI/pause_menu.gd" id="11_whsfo"]
+[ext_resource type="Texture2D" uid="uid://b32xq50e0qps2" path="res://Entities/UI/PauseMenuButtons_Default.png" id="12_xr5n0"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vk3hd"]
 font = ExtResource("3_s2red")
@@ -21,6 +23,36 @@ shadow_offset = Vector2(2, 2)
 
 [sub_resource type="LabelSettings" id="LabelSettings_xr5n0"]
 font = ExtResource("7_kgakc")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfn5t"]
+atlas = ExtResource("12_xr5n0")
+region = Rect2(3, 2, 42, 14)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_whsfo"]
+load_path = "res://.godot/imported/PauseMenuButtons_Pressed.png-829ae5007254cd521234ca17f1b7d066.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2t36b"]
+atlas = SubResource("CompressedTexture2D_whsfo")
+region = Rect2(3, 2, 42, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se15w"]
+atlas = ExtResource("12_xr5n0")
+region = Rect2(3, 18, 42, 14)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5df7i"]
+load_path = "res://.godot/imported/PauseMenuButtons_Pressed.png-829ae5007254cd521234ca17f1b7d066.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4sjg"]
+atlas = SubResource("CompressedTexture2D_5df7i")
+region = Rect2(3, 18, 42, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr5n0"]
+atlas = ExtResource("12_xr5n0")
+region = Rect2(3, 34, 42, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whsfo"]
+atlas = SubResource("CompressedTexture2D_whsfo")
+region = Rect2(3, 34, 42, 14)
 
 [node name="GameUI" type="CanvasLayer" unique_id=1912629281]
 process_mode = 3
@@ -33,7 +65,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/_edit_lock_ = true
 
 [node name="TimerPanel" type="TextureRect" parent="Interface" unique_id=2147383081]
 z_index = 1
@@ -258,7 +289,6 @@ text = "Reset"
 
 [node name="PauseMenu" type="ColorRect" parent="Interface" unique_id=1521726011]
 process_mode = 2
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -266,6 +296,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
+script = ExtResource("11_whsfo")
 
 [node name="TextureRect" type="TextureRect" parent="Interface/PauseMenu" unique_id=2146725786]
 layout_mode = 1
@@ -279,10 +310,61 @@ texture = ExtResource("8_08trn")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/PauseMenu" unique_id=653370561]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -128.0
+offset_right = 148.0
+offset_bottom = 202.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+
+[node name="ResumeButton" type="TextureButton" parent="Interface/PauseMenu/VBoxContainer" unique_id=914131229]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_qfn5t")
+texture_pressed = SubResource("AtlasTexture_2t36b")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureButton" parent="Interface/PauseMenu/VBoxContainer" unique_id=1433690463]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_se15w")
+texture_pressed = SubResource("AtlasTexture_r4sjg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MenuButton" type="TextureButton" parent="Interface/PauseMenu/VBoxContainer" unique_id=30567668]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_xr5n0")
+texture_pressed = SubResource("AtlasTexture_whsfo")
+ignore_texture_size = true
+stretch_mode = 5
+
 [node name="Timer" type="Timer" parent="." unique_id=1291319509]
 process_mode = 1
 one_shot = true
 
 [connection signal="pressed" from="Interface/StarScreen/Button" to="." method="_on_next_level_button_pressed"]
 [connection signal="pressed" from="Interface/GameOver/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="Interface/PauseMenu/VBoxContainer/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Interface/PauseMenu/VBoxContainer/ResumeButton" to="Interface/PauseMenu" method="_on_resume_pressed"]
+[connection signal="pressed" from="Interface/PauseMenu/VBoxContainer/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Interface/PauseMenu/VBoxContainer/SettingsButton" to="Interface/PauseMenu" method="_on_settings_pressed"]
+[connection signal="pressed" from="Interface/PauseMenu/VBoxContainer/MenuButton" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Interface/PauseMenu/VBoxContainer/MenuButton" to="Interface/PauseMenu" method="_on_menu_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
