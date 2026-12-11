@@ -86,6 +86,44 @@ shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.3764706)
 shadow_offset = Vector2(2, 2)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_g66v2"]
+atlas = ExtResource("4_vghhm")
+region = Rect2(73, 57, 6, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aomwu"]
+atlas = ExtResource("4_vghhm")
+region = Rect2(73, 57, 6, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2t36b"]
+atlas = ExtResource("4_vghhm")
+region = Rect2(3, 59, 67, 7)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qfn5t"]
+content_margin_top = 10.0
+texture = SubResource("AtlasTexture_2t36b")
+texture_margin_left = 3.0
+texture_margin_right = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qm5iq"]
+atlas = ExtResource("4_vghhm")
+region = Rect2(3, 68, 67, 7)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p2j1y"]
+content_margin_top = 10.0
+texture = SubResource("AtlasTexture_qm5iq")
+texture_margin_left = 3.0
+texture_margin_right = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6her1"]
+atlas = ExtResource("4_vghhm")
+region = Rect2(3, 68, 67, 7)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hsoy1"]
+content_margin_top = 10.0
+texture = SubResource("AtlasTexture_6her1")
+texture_margin_left = 3.0
+texture_margin_right = 20.0
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hsoy1"]
 load_path = "res://.godot/imported/PauseMenuButtons_Default.png-0c32c26bd16169fb4fe6bb1059ed0618.ctex"
 
@@ -101,7 +139,7 @@ region = Rect2(51, 33, 27, 13)
 atlas = ExtResource("4_vghhm")
 region = Rect2(51, 18, 15, 13)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6her1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppkvl"]
 atlas = ExtResource("5_hsoy1")
 region = Rect2(51, 18, 15, 13)
 
@@ -198,6 +236,11 @@ horizontal_alignment = 2
 [node name="MasterSlider" type="HSlider" parent="Menu/VBoxContainer" unique_id=1286868293]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
+theme_override_icons/grabber = SubResource("AtlasTexture_g66v2")
+theme_override_icons/grabber_highlight = SubResource("AtlasTexture_aomwu")
+theme_override_styles/slider = SubResource("StyleBoxTexture_qfn5t")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_p2j1y")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_hsoy1")
 max_value = 1.0
 step = 0.001
 value = 1.0
@@ -239,6 +282,11 @@ horizontal_alignment = 2
 [node name="MusicSlider" type="HSlider" parent="Menu/VBoxContainer" unique_id=1356675617]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
+theme_override_icons/grabber = SubResource("AtlasTexture_g66v2")
+theme_override_icons/grabber_highlight = SubResource("AtlasTexture_aomwu")
+theme_override_styles/slider = SubResource("StyleBoxTexture_qfn5t")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_p2j1y")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_hsoy1")
 max_value = 1.0
 step = 0.001
 value = 1.0
@@ -280,6 +328,11 @@ horizontal_alignment = 2
 [node name="SFXSlider" type="HSlider" parent="Menu/VBoxContainer" unique_id=1653275028]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
+theme_override_icons/grabber = SubResource("AtlasTexture_g66v2")
+theme_override_icons/grabber_highlight = SubResource("AtlasTexture_aomwu")
+theme_override_styles/slider = SubResource("StyleBoxTexture_qfn5t")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_p2j1y")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_hsoy1")
 max_value = 1.0
 step = 0.001
 value = 1.0
@@ -331,7 +384,7 @@ offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = SubResource("AtlasTexture_t54yv")
-texture_pressed = SubResource("AtlasTexture_6her1")
+texture_pressed = SubResource("AtlasTexture_ppkvl")
 ignore_texture_size = true
 stretch_mode = 0
 
